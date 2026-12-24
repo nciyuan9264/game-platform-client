@@ -848,6 +848,44 @@ var fieldIDToName_CantStopRoomMetrics = map[int16]string{
 	4: "progressTotal",
 }
 
+type AzulRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewAzulRoomMetrics() *AzulRoomMetrics {
+	return &AzulRoomMetrics{}
+}
+
+func (p *AzulRoomMetrics) InitDefault() {
+}
+
+func (p *AzulRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *AzulRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *AzulRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *AzulRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *AzulRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("AzulRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_AzulRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type RoomInfo struct {
 	RoomID             string        `thrift:"roomID,1,required" frugal:"1,required,string" json:"roomID"`
 	GameType           GameType      `thrift:"gameType,2,required" frugal:"2,required,string" json:"gameType"`
@@ -1552,6 +1590,7 @@ type RoomMetrics struct {
 	Hive       *HiveRoomMetrics       `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomMetrics" json:"hive,omitempty"`
 	Onitama    *OnitamaRoomMetrics    `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomMetrics" json:"onitama,omitempty"`
 	Cantstop   *CantStopRoomMetrics   `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomMetrics" json:"cantstop,omitempty"`
+	Azul       *AzulRoomMetrics       `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomMetrics" json:"azul,omitempty"`
 }
 
 func NewRoomMetrics() *RoomMetrics {
@@ -1695,6 +1734,15 @@ func (p *RoomMetrics) GetCantstop() (v *CantStopRoomMetrics) {
 	}
 	return p.Cantstop
 }
+
+var RoomMetrics_Azul_DEFAULT *AzulRoomMetrics
+
+func (p *RoomMetrics) GetAzul() (v *AzulRoomMetrics) {
+	if !p.IsSetAzul() {
+		return RoomMetrics_Azul_DEFAULT
+	}
+	return p.Azul
+}
 func (p *RoomMetrics) SetAcquire(val *AcquireRoomMetrics) {
 	p.Acquire = val
 }
@@ -1739,6 +1787,9 @@ func (p *RoomMetrics) SetOnitama(val *OnitamaRoomMetrics) {
 }
 func (p *RoomMetrics) SetCantstop(val *CantStopRoomMetrics) {
 	p.Cantstop = val
+}
+func (p *RoomMetrics) SetAzul(val *AzulRoomMetrics) {
+	p.Azul = val
 }
 
 func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
@@ -1786,6 +1837,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetCantstop() {
+		count++
+	}
+	if p.IsSetAzul() {
 		count++
 	}
 	return count
@@ -1851,6 +1905,10 @@ func (p *RoomMetrics) IsSetCantstop() bool {
 	return p.Cantstop != nil
 }
 
+func (p *RoomMetrics) IsSetAzul() bool {
+	return p.Azul != nil
+}
+
 func (p *RoomMetrics) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1874,4 +1932,5 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	13: "hive",
 	14: "onitama",
 	15: "cantstop",
+	16: "azul",
 }

@@ -886,6 +886,44 @@ var fieldIDToName_AzulRoomMetrics = map[int16]string{
 	2: "progressTotal",
 }
 
+type CatanRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewCatanRoomMetrics() *CatanRoomMetrics {
+	return &CatanRoomMetrics{}
+}
+
+func (p *CatanRoomMetrics) InitDefault() {
+}
+
+func (p *CatanRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *CatanRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *CatanRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *CatanRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *CatanRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("CatanRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_CatanRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type RoomInfo struct {
 	RoomID             string        `thrift:"roomID,1,required" frugal:"1,required,string" json:"roomID"`
 	GameType           GameType      `thrift:"gameType,2,required" frugal:"2,required,string" json:"gameType"`
@@ -1591,6 +1629,7 @@ type RoomMetrics struct {
 	Onitama    *OnitamaRoomMetrics    `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomMetrics" json:"onitama,omitempty"`
 	Cantstop   *CantStopRoomMetrics   `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomMetrics" json:"cantstop,omitempty"`
 	Azul       *AzulRoomMetrics       `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomMetrics" json:"azul,omitempty"`
+	Catan      *CatanRoomMetrics      `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomMetrics" json:"catan,omitempty"`
 }
 
 func NewRoomMetrics() *RoomMetrics {
@@ -1743,6 +1782,15 @@ func (p *RoomMetrics) GetAzul() (v *AzulRoomMetrics) {
 	}
 	return p.Azul
 }
+
+var RoomMetrics_Catan_DEFAULT *CatanRoomMetrics
+
+func (p *RoomMetrics) GetCatan() (v *CatanRoomMetrics) {
+	if !p.IsSetCatan() {
+		return RoomMetrics_Catan_DEFAULT
+	}
+	return p.Catan
+}
 func (p *RoomMetrics) SetAcquire(val *AcquireRoomMetrics) {
 	p.Acquire = val
 }
@@ -1790,6 +1838,9 @@ func (p *RoomMetrics) SetCantstop(val *CantStopRoomMetrics) {
 }
 func (p *RoomMetrics) SetAzul(val *AzulRoomMetrics) {
 	p.Azul = val
+}
+func (p *RoomMetrics) SetCatan(val *CatanRoomMetrics) {
+	p.Catan = val
 }
 
 func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
@@ -1840,6 +1891,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetAzul() {
+		count++
+	}
+	if p.IsSetCatan() {
 		count++
 	}
 	return count
@@ -1909,6 +1963,10 @@ func (p *RoomMetrics) IsSetAzul() bool {
 	return p.Azul != nil
 }
 
+func (p *RoomMetrics) IsSetCatan() bool {
+	return p.Catan != nil
+}
+
 func (p *RoomMetrics) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1933,4 +1991,5 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	14: "onitama",
 	15: "cantstop",
 	16: "azul",
+	17: "catan",
 }

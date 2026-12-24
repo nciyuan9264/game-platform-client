@@ -9724,6 +9724,20 @@ func (p *ReplaySnapshot) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 31:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField31(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -9958,6 +9972,18 @@ func (p *ReplaySnapshot) FastReadField30(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *ReplaySnapshot) FastReadField31(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCarcassonneReplaySnapshot()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Carcassonne = _field
+	return offset, nil
+}
+
 func (p *ReplaySnapshot) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -9989,6 +10015,7 @@ func (p *ReplaySnapshot) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int 
 		offset += p.fastWriteField17(buf[offset:], w)
 		offset += p.fastWriteField18(buf[offset:], w)
 		offset += p.fastWriteField30(buf[offset:], w)
+		offset += p.fastWriteField31(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -10023,6 +10050,7 @@ func (p *ReplaySnapshot) BLength() int {
 		l += p.field17Length()
 		l += p.field18Length()
 		l += p.field30Length()
+		l += p.field31Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -10192,6 +10220,15 @@ func (p *ReplaySnapshot) fastWriteField30(buf []byte, w thrift.NocopyWriter) int
 	return offset
 }
 
+func (p *ReplaySnapshot) fastWriteField31(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCarcassonne() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 31)
+		offset += p.Carcassonne.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *ReplaySnapshot) field1Length() int {
 	l := 0
 	if p.IsSetAcquire() {
@@ -10350,6 +10387,15 @@ func (p *ReplaySnapshot) field30Length() int {
 	if p.IsSetYahtzee() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Yahtzee.BLength()
+	}
+	return l
+}
+
+func (p *ReplaySnapshot) field31Length() int {
+	l := 0
+	if p.IsSetCarcassonne() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Carcassonne.BLength()
 	}
 	return l
 }

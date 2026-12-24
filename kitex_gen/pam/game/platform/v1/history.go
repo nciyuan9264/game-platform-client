@@ -2549,6 +2549,7 @@ type ReplaySnapshot struct {
 	Tickettoride *TicketToRideReplaySnapshot `thrift:"tickettoride,17,optional" frugal:"17,optional,TicketToRideReplaySnapshot" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersReplaySnapshot `thrift:"sevenwonders,18,optional" frugal:"18,optional,SevenWondersReplaySnapshot" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeReplaySnapshot      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeReplaySnapshot" json:"yahtzee,omitempty"`
+	Carcassonne  *CarcassonneReplaySnapshot  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneReplaySnapshot" json:"carcassonne,omitempty"`
 }
 
 func NewReplaySnapshot() *ReplaySnapshot {
@@ -2719,6 +2720,15 @@ func (p *ReplaySnapshot) GetYahtzee() (v *YahtzeeReplaySnapshot) {
 	}
 	return p.Yahtzee
 }
+
+var ReplaySnapshot_Carcassonne_DEFAULT *CarcassonneReplaySnapshot
+
+func (p *ReplaySnapshot) GetCarcassonne() (v *CarcassonneReplaySnapshot) {
+	if !p.IsSetCarcassonne() {
+		return ReplaySnapshot_Carcassonne_DEFAULT
+	}
+	return p.Carcassonne
+}
 func (p *ReplaySnapshot) SetAcquire(val *AcquireReplaySnapshot) {
 	p.Acquire = val
 }
@@ -2772,6 +2782,9 @@ func (p *ReplaySnapshot) SetSevenwonders(val *SevenWondersReplaySnapshot) {
 }
 func (p *ReplaySnapshot) SetYahtzee(val *YahtzeeReplaySnapshot) {
 	p.Yahtzee = val
+}
+func (p *ReplaySnapshot) SetCarcassonne(val *CarcassonneReplaySnapshot) {
+	p.Carcassonne = val
 }
 
 func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
@@ -2828,6 +2841,9 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetCarcassonne() {
 		count++
 	}
 	return count
@@ -2905,6 +2921,10 @@ func (p *ReplaySnapshot) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *ReplaySnapshot) IsSetCarcassonne() bool {
+	return p.Carcassonne != nil
+}
+
 func (p *ReplaySnapshot) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2931,4 +2951,5 @@ var fieldIDToName_ReplaySnapshot = map[int16]string{
 	17: "tickettoride",
 	18: "sevenwonders",
 	30: "yahtzee",
+	31: "carcassonne",
 }

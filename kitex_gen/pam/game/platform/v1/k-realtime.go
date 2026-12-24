@@ -3725,6 +3725,20 @@ func (p *ClientCommandPayload) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 31:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField31(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -3995,6 +4009,18 @@ func (p *ClientCommandPayload) FastReadField30(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *ClientCommandPayload) FastReadField31(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCarcassonneCommandPayload()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Carcassonne = _field
+	return offset, nil
+}
+
 func (p *ClientCommandPayload) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -4029,6 +4055,7 @@ func (p *ClientCommandPayload) FastWriteNocopy(buf []byte, w thrift.NocopyWriter
 		offset += p.fastWriteField20(buf[offset:], w)
 		offset += p.fastWriteField21(buf[offset:], w)
 		offset += p.fastWriteField30(buf[offset:], w)
+		offset += p.fastWriteField31(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -4066,6 +4093,7 @@ func (p *ClientCommandPayload) BLength() int {
 		l += p.field20Length()
 		l += p.field21Length()
 		l += p.field30Length()
+		l += p.field31Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -4262,6 +4290,15 @@ func (p *ClientCommandPayload) fastWriteField30(buf []byte, w thrift.NocopyWrite
 	return offset
 }
 
+func (p *ClientCommandPayload) fastWriteField31(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCarcassonne() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 31)
+		offset += p.Carcassonne.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *ClientCommandPayload) field1Length() int {
 	l := 0
 	if p.IsSetCommon() {
@@ -4447,6 +4484,15 @@ func (p *ClientCommandPayload) field30Length() int {
 	if p.IsSetYahtzee() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Yahtzee.BLength()
+	}
+	return l
+}
+
+func (p *ClientCommandPayload) field31Length() int {
+	l := 0
+	if p.IsSetCarcassonne() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Carcassonne.BLength()
 	}
 	return l
 }
@@ -4865,6 +4911,20 @@ func (p *RoomView) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 31:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField31(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -5123,6 +5183,18 @@ func (p *RoomView) FastReadField30(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *RoomView) FastReadField31(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCarcassonneRoomView()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Carcassonne = _field
+	return offset, nil
+}
+
 func (p *RoomView) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -5156,6 +5228,7 @@ func (p *RoomView) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int {
 		offset += p.fastWriteField19(buf[offset:], w)
 		offset += p.fastWriteField20(buf[offset:], w)
 		offset += p.fastWriteField30(buf[offset:], w)
+		offset += p.fastWriteField31(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -5192,6 +5265,7 @@ func (p *RoomView) BLength() int {
 		l += p.field19Length()
 		l += p.field20Length()
 		l += p.field30Length()
+		l += p.field31Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -5379,6 +5453,15 @@ func (p *RoomView) fastWriteField30(buf []byte, w thrift.NocopyWriter) int {
 	return offset
 }
 
+func (p *RoomView) fastWriteField31(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCarcassonne() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 31)
+		offset += p.Carcassonne.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *RoomView) field1Length() int {
 	l := 0
 	if p.IsSetAcquire() {
@@ -5555,6 +5638,15 @@ func (p *RoomView) field30Length() int {
 	if p.IsSetYahtzee() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Yahtzee.BLength()
+	}
+	return l
+}
+
+func (p *RoomView) field31Length() int {
+	l := 0
+	if p.IsSetCarcassonne() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Carcassonne.BLength()
 	}
 	return l
 }

@@ -896,6 +896,7 @@ type ClientCommandPayload struct {
 	Tickettoride *TicketToRideCommandPayload `thrift:"tickettoride,20,optional" frugal:"20,optional,TicketToRideCommandPayload" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersCommandPayload `thrift:"sevenwonders,21,optional" frugal:"21,optional,SevenWondersCommandPayload" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeCommandPayload      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeCommandPayload" json:"yahtzee,omitempty"`
+	Carcassonne  *CarcassonneCommandPayload  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneCommandPayload" json:"carcassonne,omitempty"`
 }
 
 func NewClientCommandPayload() *ClientCommandPayload {
@@ -1093,6 +1094,15 @@ func (p *ClientCommandPayload) GetYahtzee() (v *YahtzeeCommandPayload) {
 	}
 	return p.Yahtzee
 }
+
+var ClientCommandPayload_Carcassonne_DEFAULT *CarcassonneCommandPayload
+
+func (p *ClientCommandPayload) GetCarcassonne() (v *CarcassonneCommandPayload) {
+	if !p.IsSetCarcassonne() {
+		return ClientCommandPayload_Carcassonne_DEFAULT
+	}
+	return p.Carcassonne
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1155,6 +1165,9 @@ func (p *ClientCommandPayload) SetSevenwonders(val *SevenWondersCommandPayload) 
 }
 func (p *ClientCommandPayload) SetYahtzee(val *YahtzeeCommandPayload) {
 	p.Yahtzee = val
+}
+func (p *ClientCommandPayload) SetCarcassonne(val *CarcassonneCommandPayload) {
+	p.Carcassonne = val
 }
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
@@ -1220,6 +1233,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetCarcassonne() {
 		count++
 	}
 	return count
@@ -1309,6 +1325,10 @@ func (p *ClientCommandPayload) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *ClientCommandPayload) IsSetCarcassonne() bool {
+	return p.Carcassonne != nil
+}
+
 func (p *ClientCommandPayload) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1338,6 +1358,7 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	20: "tickettoride",
 	21: "sevenwonders",
 	30: "yahtzee",
+	31: "carcassonne",
 }
 
 type MatchSetupView struct {
@@ -1407,6 +1428,7 @@ type RoomView struct {
 	Tickettoride *TicketToRideRoomView `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomView" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersRoomView `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomView" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeRoomView      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomView" json:"yahtzee,omitempty"`
+	Carcassonne  *CarcassonneRoomView  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneRoomView" json:"carcassonne,omitempty"`
 }
 
 func NewRoomView() *RoomView {
@@ -1595,6 +1617,15 @@ func (p *RoomView) GetYahtzee() (v *YahtzeeRoomView) {
 	}
 	return p.Yahtzee
 }
+
+var RoomView_Carcassonne_DEFAULT *CarcassonneRoomView
+
+func (p *RoomView) GetCarcassonne() (v *CarcassonneRoomView) {
+	if !p.IsSetCarcassonne() {
+		return RoomView_Carcassonne_DEFAULT
+	}
+	return p.Carcassonne
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1654,6 +1685,9 @@ func (p *RoomView) SetSevenwonders(val *SevenWondersRoomView) {
 }
 func (p *RoomView) SetYahtzee(val *YahtzeeRoomView) {
 	p.Yahtzee = val
+}
+func (p *RoomView) SetCarcassonne(val *CarcassonneRoomView) {
+	p.Carcassonne = val
 }
 
 func (p *RoomView) CountSetFieldsRoomView() int {
@@ -1716,6 +1750,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetCarcassonne() {
 		count++
 	}
 	return count
@@ -1801,6 +1838,10 @@ func (p *RoomView) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *RoomView) IsSetCarcassonne() bool {
+	return p.Carcassonne != nil
+}
+
 func (p *RoomView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1829,6 +1870,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	19: "tickettoride",
 	20: "sevenwonders",
 	30: "yahtzee",
+	31: "carcassonne",
 }
 
 type ServerMessage struct {

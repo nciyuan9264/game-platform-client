@@ -2545,6 +2545,7 @@ type ReplaySnapshot struct {
 	Onitama    *OnitamaReplaySnapshot    `thrift:"onitama,12,optional" frugal:"12,optional,OnitamaReplaySnapshot" json:"onitama,omitempty"`
 	Cantstop   *CantStopReplaySnapshot   `thrift:"cantstop,13,optional" frugal:"13,optional,CantStopReplaySnapshot" json:"cantstop,omitempty"`
 	Azul       *AzulReplaySnapshot       `thrift:"azul,14,optional" frugal:"14,optional,AzulReplaySnapshot" json:"azul,omitempty"`
+	Catan      *CatanReplaySnapshot      `thrift:"catan,15,optional" frugal:"15,optional,CatanReplaySnapshot" json:"catan,omitempty"`
 }
 
 func NewReplaySnapshot() *ReplaySnapshot {
@@ -2679,6 +2680,15 @@ func (p *ReplaySnapshot) GetAzul() (v *AzulReplaySnapshot) {
 	}
 	return p.Azul
 }
+
+var ReplaySnapshot_Catan_DEFAULT *CatanReplaySnapshot
+
+func (p *ReplaySnapshot) GetCatan() (v *CatanReplaySnapshot) {
+	if !p.IsSetCatan() {
+		return ReplaySnapshot_Catan_DEFAULT
+	}
+	return p.Catan
+}
 func (p *ReplaySnapshot) SetAcquire(val *AcquireReplaySnapshot) {
 	p.Acquire = val
 }
@@ -2720,6 +2730,9 @@ func (p *ReplaySnapshot) SetCantstop(val *CantStopReplaySnapshot) {
 }
 func (p *ReplaySnapshot) SetAzul(val *AzulReplaySnapshot) {
 	p.Azul = val
+}
+func (p *ReplaySnapshot) SetCatan(val *CatanReplaySnapshot) {
+	p.Catan = val
 }
 
 func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
@@ -2764,6 +2777,9 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	if p.IsSetAzul() {
+		count++
+	}
+	if p.IsSetCatan() {
 		count++
 	}
 	return count
@@ -2825,6 +2841,10 @@ func (p *ReplaySnapshot) IsSetAzul() bool {
 	return p.Azul != nil
 }
 
+func (p *ReplaySnapshot) IsSetCatan() bool {
+	return p.Catan != nil
+}
+
 func (p *ReplaySnapshot) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2847,4 +2867,5 @@ var fieldIDToName_ReplaySnapshot = map[int16]string{
 	12: "onitama",
 	13: "cantstop",
 	14: "azul",
+	15: "catan",
 }

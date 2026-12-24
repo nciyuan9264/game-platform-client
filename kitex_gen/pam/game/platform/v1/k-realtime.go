@@ -3683,6 +3683,20 @@ func (p *ClientCommandPayload) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 20:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField20(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -3917,6 +3931,18 @@ func (p *ClientCommandPayload) FastReadField18(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *ClientCommandPayload) FastReadField20(buf []byte) (int, error) {
+	offset := 0
+	_field := NewTicketToRideCommandPayload()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Tickettoride = _field
+	return offset, nil
+}
+
 func (p *ClientCommandPayload) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -3948,6 +3974,7 @@ func (p *ClientCommandPayload) FastWriteNocopy(buf []byte, w thrift.NocopyWriter
 		offset += p.fastWriteField16(buf[offset:], w)
 		offset += p.fastWriteField17(buf[offset:], w)
 		offset += p.fastWriteField18(buf[offset:], w)
+		offset += p.fastWriteField20(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -3982,6 +4009,7 @@ func (p *ClientCommandPayload) BLength() int {
 		l += p.field16Length()
 		l += p.field17Length()
 		l += p.field18Length()
+		l += p.field20Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -4151,6 +4179,15 @@ func (p *ClientCommandPayload) fastWriteField18(buf []byte, w thrift.NocopyWrite
 	return offset
 }
 
+func (p *ClientCommandPayload) fastWriteField20(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetTickettoride() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 20)
+		offset += p.Tickettoride.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *ClientCommandPayload) field1Length() int {
 	l := 0
 	if p.IsSetCommon() {
@@ -4309,6 +4346,15 @@ func (p *ClientCommandPayload) field18Length() int {
 	if p.IsSetCatan() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Catan.BLength()
+	}
+	return l
+}
+
+func (p *ClientCommandPayload) field20Length() int {
+	l := 0
+	if p.IsSetTickettoride() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Tickettoride.BLength()
 	}
 	return l
 }
@@ -4685,6 +4731,20 @@ func (p *RoomView) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 19:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField19(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -4907,6 +4967,18 @@ func (p *RoomView) FastReadField17(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *RoomView) FastReadField19(buf []byte) (int, error) {
+	offset := 0
+	_field := NewTicketToRideRoomView()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Tickettoride = _field
+	return offset, nil
+}
+
 func (p *RoomView) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -4937,6 +5009,7 @@ func (p *RoomView) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int {
 		offset += p.fastWriteField15(buf[offset:], w)
 		offset += p.fastWriteField16(buf[offset:], w)
 		offset += p.fastWriteField17(buf[offset:], w)
+		offset += p.fastWriteField19(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -4970,6 +5043,7 @@ func (p *RoomView) BLength() int {
 		l += p.field15Length()
 		l += p.field16Length()
 		l += p.field17Length()
+		l += p.field19Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -5130,6 +5204,15 @@ func (p *RoomView) fastWriteField17(buf []byte, w thrift.NocopyWriter) int {
 	return offset
 }
 
+func (p *RoomView) fastWriteField19(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetTickettoride() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 19)
+		offset += p.Tickettoride.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *RoomView) field1Length() int {
 	l := 0
 	if p.IsSetAcquire() {
@@ -5279,6 +5362,15 @@ func (p *RoomView) field17Length() int {
 	if p.IsSetCatan() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Catan.BLength()
+	}
+	return l
+}
+
+func (p *RoomView) field19Length() int {
+	l := 0
+	if p.IsSetTickettoride() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Tickettoride.BLength()
 	}
 	return l
 }

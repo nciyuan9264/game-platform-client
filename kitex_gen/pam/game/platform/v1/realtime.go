@@ -875,24 +875,25 @@ var fieldIDToName_CommonCommandPayload = map[int16]string{
 }
 
 type ClientCommandPayload struct {
-	Common     *CommonCommandPayload     `thrift:"common,1,optional" frugal:"1,optional,CommonCommandPayload" json:"common,omitempty"`
-	Acquire    *AcquireCommandPayload    `thrift:"acquire,2,optional" frugal:"2,optional,AcquireCommandPayload" json:"acquire,omitempty"`
-	Davinci    *DavinciCommandPayload    `thrift:"davinci,3,optional" frugal:"3,optional,DavinciCommandPayload" json:"davinci,omitempty"`
-	Splendor   *SplendorCommandPayload   `thrift:"splendor,4,optional" frugal:"4,optional,SplendorCommandPayload" json:"splendor,omitempty"`
-	Yinsh      *YinshCommandPayload      `thrift:"yinsh,5,optional" frugal:"5,optional,YinshCommandPayload" json:"yinsh,omitempty"`
-	Othello    *OthelloCommandPayload    `thrift:"othello,6,optional" frugal:"6,optional,OthelloCommandPayload" json:"othello,omitempty"`
-	Fugitive   *FugitiveCommandPayload   `thrift:"fugitive,7,optional" frugal:"7,optional,FugitiveCommandPayload" json:"fugitive,omitempty"`
-	Warchest   *WarChestCommandPayload   `thrift:"warchest,8,optional" frugal:"8,optional,WarChestCommandPayload" json:"warchest,omitempty"`
-	Quoridor   *QuoridorCommandPayload   `thrift:"quoridor,9,optional" frugal:"9,optional,QuoridorCommandPayload" json:"quoridor,omitempty"`
-	Loveletter *LoveLetterCommandPayload `thrift:"loveletter,10,optional" frugal:"10,optional,LoveLetterCommandPayload" json:"loveletter,omitempty"`
-	Sixnimmt   *SixNimmtCommandPayload   `thrift:"sixnimmt,11,optional" frugal:"11,optional,SixNimmtCommandPayload" json:"sixnimmt,omitempty"`
-	Hex        *HexCommandPayload        `thrift:"hex,12,optional" frugal:"12,optional,HexCommandPayload" json:"hex,omitempty"`
-	ForSale    *ForSaleCommandPayload    `thrift:"forSale,13,optional" frugal:"13,optional,ForSaleCommandPayload" json:"forSale,omitempty"`
-	Hive       *HiveCommandPayload       `thrift:"hive,14,optional" frugal:"14,optional,HiveCommandPayload" json:"hive,omitempty"`
-	Onitama    *OnitamaCommandPayload    `thrift:"onitama,15,optional" frugal:"15,optional,OnitamaCommandPayload" json:"onitama,omitempty"`
-	Cantstop   *CantStopCommandPayload   `thrift:"cantstop,16,optional" frugal:"16,optional,CantStopCommandPayload" json:"cantstop,omitempty"`
-	Azul       *AzulCommandPayload       `thrift:"azul,17,optional" frugal:"17,optional,AzulCommandPayload" json:"azul,omitempty"`
-	Catan      *CatanCommandPayload      `thrift:"catan,18,optional" frugal:"18,optional,CatanCommandPayload" json:"catan,omitempty"`
+	Common       *CommonCommandPayload       `thrift:"common,1,optional" frugal:"1,optional,CommonCommandPayload" json:"common,omitempty"`
+	Acquire      *AcquireCommandPayload      `thrift:"acquire,2,optional" frugal:"2,optional,AcquireCommandPayload" json:"acquire,omitempty"`
+	Davinci      *DavinciCommandPayload      `thrift:"davinci,3,optional" frugal:"3,optional,DavinciCommandPayload" json:"davinci,omitempty"`
+	Splendor     *SplendorCommandPayload     `thrift:"splendor,4,optional" frugal:"4,optional,SplendorCommandPayload" json:"splendor,omitempty"`
+	Yinsh        *YinshCommandPayload        `thrift:"yinsh,5,optional" frugal:"5,optional,YinshCommandPayload" json:"yinsh,omitempty"`
+	Othello      *OthelloCommandPayload      `thrift:"othello,6,optional" frugal:"6,optional,OthelloCommandPayload" json:"othello,omitempty"`
+	Fugitive     *FugitiveCommandPayload     `thrift:"fugitive,7,optional" frugal:"7,optional,FugitiveCommandPayload" json:"fugitive,omitempty"`
+	Warchest     *WarChestCommandPayload     `thrift:"warchest,8,optional" frugal:"8,optional,WarChestCommandPayload" json:"warchest,omitempty"`
+	Quoridor     *QuoridorCommandPayload     `thrift:"quoridor,9,optional" frugal:"9,optional,QuoridorCommandPayload" json:"quoridor,omitempty"`
+	Loveletter   *LoveLetterCommandPayload   `thrift:"loveletter,10,optional" frugal:"10,optional,LoveLetterCommandPayload" json:"loveletter,omitempty"`
+	Sixnimmt     *SixNimmtCommandPayload     `thrift:"sixnimmt,11,optional" frugal:"11,optional,SixNimmtCommandPayload" json:"sixnimmt,omitempty"`
+	Hex          *HexCommandPayload          `thrift:"hex,12,optional" frugal:"12,optional,HexCommandPayload" json:"hex,omitempty"`
+	ForSale      *ForSaleCommandPayload      `thrift:"forSale,13,optional" frugal:"13,optional,ForSaleCommandPayload" json:"forSale,omitempty"`
+	Hive         *HiveCommandPayload         `thrift:"hive,14,optional" frugal:"14,optional,HiveCommandPayload" json:"hive,omitempty"`
+	Onitama      *OnitamaCommandPayload      `thrift:"onitama,15,optional" frugal:"15,optional,OnitamaCommandPayload" json:"onitama,omitempty"`
+	Cantstop     *CantStopCommandPayload     `thrift:"cantstop,16,optional" frugal:"16,optional,CantStopCommandPayload" json:"cantstop,omitempty"`
+	Azul         *AzulCommandPayload         `thrift:"azul,17,optional" frugal:"17,optional,AzulCommandPayload" json:"azul,omitempty"`
+	Catan        *CatanCommandPayload        `thrift:"catan,18,optional" frugal:"18,optional,CatanCommandPayload" json:"catan,omitempty"`
+	Tickettoride *TicketToRideCommandPayload `thrift:"tickettoride,20,optional" frugal:"20,optional,TicketToRideCommandPayload" json:"tickettoride,omitempty"`
 }
 
 func NewClientCommandPayload() *ClientCommandPayload {
@@ -1063,6 +1064,15 @@ func (p *ClientCommandPayload) GetCatan() (v *CatanCommandPayload) {
 	}
 	return p.Catan
 }
+
+var ClientCommandPayload_Tickettoride_DEFAULT *TicketToRideCommandPayload
+
+func (p *ClientCommandPayload) GetTickettoride() (v *TicketToRideCommandPayload) {
+	if !p.IsSetTickettoride() {
+		return ClientCommandPayload_Tickettoride_DEFAULT
+	}
+	return p.Tickettoride
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1116,6 +1126,9 @@ func (p *ClientCommandPayload) SetAzul(val *AzulCommandPayload) {
 }
 func (p *ClientCommandPayload) SetCatan(val *CatanCommandPayload) {
 	p.Catan = val
+}
+func (p *ClientCommandPayload) SetTickettoride(val *TicketToRideCommandPayload) {
+	p.Tickettoride = val
 }
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
@@ -1172,6 +1185,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetCatan() {
+		count++
+	}
+	if p.IsSetTickettoride() {
 		count++
 	}
 	return count
@@ -1249,6 +1265,10 @@ func (p *ClientCommandPayload) IsSetCatan() bool {
 	return p.Catan != nil
 }
 
+func (p *ClientCommandPayload) IsSetTickettoride() bool {
+	return p.Tickettoride != nil
+}
+
 func (p *ClientCommandPayload) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1275,6 +1295,7 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	16: "cantstop",
 	17: "azul",
 	18: "catan",
+	20: "tickettoride",
 }
 
 type MatchSetupView struct {
@@ -1324,23 +1345,24 @@ var fieldIDToName_MatchSetupView = map[int16]string{
 }
 
 type RoomView struct {
-	Acquire    *AcquireRoomView    `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomView" json:"acquire,omitempty"`
-	Davinci    *DavinciRoomView    `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomView" json:"davinci,omitempty"`
-	Splendor   *SplendorRoomView   `thrift:"splendor,3,optional" frugal:"3,optional,SplendorRoomView" json:"splendor,omitempty"`
-	Yinsh      *YinshRoomView      `thrift:"yinsh,4,optional" frugal:"4,optional,YinshRoomView" json:"yinsh,omitempty"`
-	Othello    *OthelloRoomView    `thrift:"othello,5,optional" frugal:"5,optional,OthelloRoomView" json:"othello,omitempty"`
-	Fugitive   *FugitiveRoomView   `thrift:"fugitive,6,optional" frugal:"6,optional,FugitiveRoomView" json:"fugitive,omitempty"`
-	Warchest   *WarChestRoomView   `thrift:"warchest,7,optional" frugal:"7,optional,WarChestRoomView" json:"warchest,omitempty"`
-	Quoridor   *QuoridorRoomView   `thrift:"quoridor,8,optional" frugal:"8,optional,QuoridorRoomView" json:"quoridor,omitempty"`
-	Loveletter *LoveLetterRoomView `thrift:"loveletter,9,optional" frugal:"9,optional,LoveLetterRoomView" json:"loveletter,omitempty"`
-	Sixnimmt   *SixNimmtRoomView   `thrift:"sixnimmt,10,optional" frugal:"10,optional,SixNimmtRoomView" json:"sixnimmt,omitempty"`
-	Hex        *HexRoomView        `thrift:"hex,11,optional" frugal:"11,optional,HexRoomView" json:"hex,omitempty"`
-	ForSale    *ForSaleRoomView    `thrift:"forSale,12,optional" frugal:"12,optional,ForSaleRoomView" json:"forSale,omitempty"`
-	Hive       *HiveRoomView       `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomView" json:"hive,omitempty"`
-	Onitama    *OnitamaRoomView    `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomView" json:"onitama,omitempty"`
-	Cantstop   *CantStopRoomView   `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomView" json:"cantstop,omitempty"`
-	Azul       *AzulRoomView       `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomView" json:"azul,omitempty"`
-	Catan      *CatanRoomView      `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomView" json:"catan,omitempty"`
+	Acquire      *AcquireRoomView      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomView" json:"acquire,omitempty"`
+	Davinci      *DavinciRoomView      `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomView" json:"davinci,omitempty"`
+	Splendor     *SplendorRoomView     `thrift:"splendor,3,optional" frugal:"3,optional,SplendorRoomView" json:"splendor,omitempty"`
+	Yinsh        *YinshRoomView        `thrift:"yinsh,4,optional" frugal:"4,optional,YinshRoomView" json:"yinsh,omitempty"`
+	Othello      *OthelloRoomView      `thrift:"othello,5,optional" frugal:"5,optional,OthelloRoomView" json:"othello,omitempty"`
+	Fugitive     *FugitiveRoomView     `thrift:"fugitive,6,optional" frugal:"6,optional,FugitiveRoomView" json:"fugitive,omitempty"`
+	Warchest     *WarChestRoomView     `thrift:"warchest,7,optional" frugal:"7,optional,WarChestRoomView" json:"warchest,omitempty"`
+	Quoridor     *QuoridorRoomView     `thrift:"quoridor,8,optional" frugal:"8,optional,QuoridorRoomView" json:"quoridor,omitempty"`
+	Loveletter   *LoveLetterRoomView   `thrift:"loveletter,9,optional" frugal:"9,optional,LoveLetterRoomView" json:"loveletter,omitempty"`
+	Sixnimmt     *SixNimmtRoomView     `thrift:"sixnimmt,10,optional" frugal:"10,optional,SixNimmtRoomView" json:"sixnimmt,omitempty"`
+	Hex          *HexRoomView          `thrift:"hex,11,optional" frugal:"11,optional,HexRoomView" json:"hex,omitempty"`
+	ForSale      *ForSaleRoomView      `thrift:"forSale,12,optional" frugal:"12,optional,ForSaleRoomView" json:"forSale,omitempty"`
+	Hive         *HiveRoomView         `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomView" json:"hive,omitempty"`
+	Onitama      *OnitamaRoomView      `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomView" json:"onitama,omitempty"`
+	Cantstop     *CantStopRoomView     `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomView" json:"cantstop,omitempty"`
+	Azul         *AzulRoomView         `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomView" json:"azul,omitempty"`
+	Catan        *CatanRoomView        `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomView" json:"catan,omitempty"`
+	Tickettoride *TicketToRideRoomView `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomView" json:"tickettoride,omitempty"`
 }
 
 func NewRoomView() *RoomView {
@@ -1502,6 +1524,15 @@ func (p *RoomView) GetCatan() (v *CatanRoomView) {
 	}
 	return p.Catan
 }
+
+var RoomView_Tickettoride_DEFAULT *TicketToRideRoomView
+
+func (p *RoomView) GetTickettoride() (v *TicketToRideRoomView) {
+	if !p.IsSetTickettoride() {
+		return RoomView_Tickettoride_DEFAULT
+	}
+	return p.Tickettoride
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1552,6 +1583,9 @@ func (p *RoomView) SetAzul(val *AzulRoomView) {
 }
 func (p *RoomView) SetCatan(val *CatanRoomView) {
 	p.Catan = val
+}
+func (p *RoomView) SetTickettoride(val *TicketToRideRoomView) {
+	p.Tickettoride = val
 }
 
 func (p *RoomView) CountSetFieldsRoomView() int {
@@ -1605,6 +1639,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetCatan() {
+		count++
+	}
+	if p.IsSetTickettoride() {
 		count++
 	}
 	return count
@@ -1678,6 +1715,10 @@ func (p *RoomView) IsSetCatan() bool {
 	return p.Catan != nil
 }
 
+func (p *RoomView) IsSetTickettoride() bool {
+	return p.Tickettoride != nil
+}
+
 func (p *RoomView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1703,6 +1744,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	15: "cantstop",
 	16: "azul",
 	17: "catan",
+	19: "tickettoride",
 }
 
 type ServerMessage struct {

@@ -3655,6 +3655,34 @@ func (p *ClientCommandPayload) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 17:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField17(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
+		case 18:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField18(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -3865,6 +3893,30 @@ func (p *ClientCommandPayload) FastReadField16(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *ClientCommandPayload) FastReadField17(buf []byte) (int, error) {
+	offset := 0
+	_field := NewAzulCommandPayload()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Azul = _field
+	return offset, nil
+}
+
+func (p *ClientCommandPayload) FastReadField18(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCatanCommandPayload()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Catan = _field
+	return offset, nil
+}
+
 func (p *ClientCommandPayload) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -3894,6 +3946,8 @@ func (p *ClientCommandPayload) FastWriteNocopy(buf []byte, w thrift.NocopyWriter
 		offset += p.fastWriteField14(buf[offset:], w)
 		offset += p.fastWriteField15(buf[offset:], w)
 		offset += p.fastWriteField16(buf[offset:], w)
+		offset += p.fastWriteField17(buf[offset:], w)
+		offset += p.fastWriteField18(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -3926,6 +3980,8 @@ func (p *ClientCommandPayload) BLength() int {
 		l += p.field14Length()
 		l += p.field15Length()
 		l += p.field16Length()
+		l += p.field17Length()
+		l += p.field18Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -4077,6 +4133,24 @@ func (p *ClientCommandPayload) fastWriteField16(buf []byte, w thrift.NocopyWrite
 	return offset
 }
 
+func (p *ClientCommandPayload) fastWriteField17(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetAzul() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 17)
+		offset += p.Azul.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
+func (p *ClientCommandPayload) fastWriteField18(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCatan() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 18)
+		offset += p.Catan.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *ClientCommandPayload) field1Length() int {
 	l := 0
 	if p.IsSetCommon() {
@@ -4217,6 +4291,24 @@ func (p *ClientCommandPayload) field16Length() int {
 	if p.IsSetCantstop() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Cantstop.BLength()
+	}
+	return l
+}
+
+func (p *ClientCommandPayload) field17Length() int {
+	l := 0
+	if p.IsSetAzul() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Azul.BLength()
+	}
+	return l
+}
+
+func (p *ClientCommandPayload) field18Length() int {
+	l := 0
+	if p.IsSetCatan() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Catan.BLength()
 	}
 	return l
 }
@@ -4565,6 +4657,34 @@ func (p *RoomView) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 16:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField16(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
+		case 17:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField17(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		default:
 			l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
 			offset += l
@@ -4763,6 +4883,30 @@ func (p *RoomView) FastReadField15(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *RoomView) FastReadField16(buf []byte) (int, error) {
+	offset := 0
+	_field := NewAzulRoomView()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Azul = _field
+	return offset, nil
+}
+
+func (p *RoomView) FastReadField17(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCatanRoomView()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Catan = _field
+	return offset, nil
+}
+
 func (p *RoomView) FastWrite(buf []byte) int {
 	return p.FastWriteNocopy(buf, nil)
 }
@@ -4791,6 +4935,8 @@ func (p *RoomView) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int {
 		offset += p.fastWriteField13(buf[offset:], w)
 		offset += p.fastWriteField14(buf[offset:], w)
 		offset += p.fastWriteField15(buf[offset:], w)
+		offset += p.fastWriteField16(buf[offset:], w)
+		offset += p.fastWriteField17(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
 	return offset
@@ -4822,6 +4968,8 @@ func (p *RoomView) BLength() int {
 		l += p.field13Length()
 		l += p.field14Length()
 		l += p.field15Length()
+		l += p.field16Length()
+		l += p.field17Length()
 	}
 	l += thrift.Binary.FieldStopLength()
 	return l
@@ -4964,6 +5112,24 @@ func (p *RoomView) fastWriteField15(buf []byte, w thrift.NocopyWriter) int {
 	return offset
 }
 
+func (p *RoomView) fastWriteField16(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetAzul() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 16)
+		offset += p.Azul.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
+func (p *RoomView) fastWriteField17(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCatan() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 17)
+		offset += p.Catan.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
 func (p *RoomView) field1Length() int {
 	l := 0
 	if p.IsSetAcquire() {
@@ -5095,6 +5261,24 @@ func (p *RoomView) field15Length() int {
 	if p.IsSetCantstop() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Cantstop.BLength()
+	}
+	return l
+}
+
+func (p *RoomView) field16Length() int {
+	l := 0
+	if p.IsSetAzul() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Azul.BLength()
+	}
+	return l
+}
+
+func (p *RoomView) field17Length() int {
+	l := 0
+	if p.IsSetCatan() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Catan.BLength()
 	}
 	return l
 }

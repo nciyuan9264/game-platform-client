@@ -891,6 +891,8 @@ type ClientCommandPayload struct {
 	Hive       *HiveCommandPayload       `thrift:"hive,14,optional" frugal:"14,optional,HiveCommandPayload" json:"hive,omitempty"`
 	Onitama    *OnitamaCommandPayload    `thrift:"onitama,15,optional" frugal:"15,optional,OnitamaCommandPayload" json:"onitama,omitempty"`
 	Cantstop   *CantStopCommandPayload   `thrift:"cantstop,16,optional" frugal:"16,optional,CantStopCommandPayload" json:"cantstop,omitempty"`
+	Azul       *AzulCommandPayload       `thrift:"azul,17,optional" frugal:"17,optional,AzulCommandPayload" json:"azul,omitempty"`
+	Catan      *CatanCommandPayload      `thrift:"catan,18,optional" frugal:"18,optional,CatanCommandPayload" json:"catan,omitempty"`
 }
 
 func NewClientCommandPayload() *ClientCommandPayload {
@@ -1043,6 +1045,24 @@ func (p *ClientCommandPayload) GetCantstop() (v *CantStopCommandPayload) {
 	}
 	return p.Cantstop
 }
+
+var ClientCommandPayload_Azul_DEFAULT *AzulCommandPayload
+
+func (p *ClientCommandPayload) GetAzul() (v *AzulCommandPayload) {
+	if !p.IsSetAzul() {
+		return ClientCommandPayload_Azul_DEFAULT
+	}
+	return p.Azul
+}
+
+var ClientCommandPayload_Catan_DEFAULT *CatanCommandPayload
+
+func (p *ClientCommandPayload) GetCatan() (v *CatanCommandPayload) {
+	if !p.IsSetCatan() {
+		return ClientCommandPayload_Catan_DEFAULT
+	}
+	return p.Catan
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1090,6 +1110,12 @@ func (p *ClientCommandPayload) SetOnitama(val *OnitamaCommandPayload) {
 }
 func (p *ClientCommandPayload) SetCantstop(val *CantStopCommandPayload) {
 	p.Cantstop = val
+}
+func (p *ClientCommandPayload) SetAzul(val *AzulCommandPayload) {
+	p.Azul = val
+}
+func (p *ClientCommandPayload) SetCatan(val *CatanCommandPayload) {
+	p.Catan = val
 }
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
@@ -1140,6 +1166,12 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetCantstop() {
+		count++
+	}
+	if p.IsSetAzul() {
+		count++
+	}
+	if p.IsSetCatan() {
 		count++
 	}
 	return count
@@ -1209,6 +1241,14 @@ func (p *ClientCommandPayload) IsSetCantstop() bool {
 	return p.Cantstop != nil
 }
 
+func (p *ClientCommandPayload) IsSetAzul() bool {
+	return p.Azul != nil
+}
+
+func (p *ClientCommandPayload) IsSetCatan() bool {
+	return p.Catan != nil
+}
+
 func (p *ClientCommandPayload) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1233,6 +1273,8 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	14: "hive",
 	15: "onitama",
 	16: "cantstop",
+	17: "azul",
+	18: "catan",
 }
 
 type MatchSetupView struct {
@@ -1297,6 +1339,8 @@ type RoomView struct {
 	Hive       *HiveRoomView       `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomView" json:"hive,omitempty"`
 	Onitama    *OnitamaRoomView    `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomView" json:"onitama,omitempty"`
 	Cantstop   *CantStopRoomView   `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomView" json:"cantstop,omitempty"`
+	Azul       *AzulRoomView       `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomView" json:"azul,omitempty"`
+	Catan      *CatanRoomView      `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomView" json:"catan,omitempty"`
 }
 
 func NewRoomView() *RoomView {
@@ -1440,6 +1484,24 @@ func (p *RoomView) GetCantstop() (v *CantStopRoomView) {
 	}
 	return p.Cantstop
 }
+
+var RoomView_Azul_DEFAULT *AzulRoomView
+
+func (p *RoomView) GetAzul() (v *AzulRoomView) {
+	if !p.IsSetAzul() {
+		return RoomView_Azul_DEFAULT
+	}
+	return p.Azul
+}
+
+var RoomView_Catan_DEFAULT *CatanRoomView
+
+func (p *RoomView) GetCatan() (v *CatanRoomView) {
+	if !p.IsSetCatan() {
+		return RoomView_Catan_DEFAULT
+	}
+	return p.Catan
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1484,6 +1546,12 @@ func (p *RoomView) SetOnitama(val *OnitamaRoomView) {
 }
 func (p *RoomView) SetCantstop(val *CantStopRoomView) {
 	p.Cantstop = val
+}
+func (p *RoomView) SetAzul(val *AzulRoomView) {
+	p.Azul = val
+}
+func (p *RoomView) SetCatan(val *CatanRoomView) {
+	p.Catan = val
 }
 
 func (p *RoomView) CountSetFieldsRoomView() int {
@@ -1531,6 +1599,12 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetCantstop() {
+		count++
+	}
+	if p.IsSetAzul() {
+		count++
+	}
+	if p.IsSetCatan() {
 		count++
 	}
 	return count
@@ -1596,6 +1670,14 @@ func (p *RoomView) IsSetCantstop() bool {
 	return p.Cantstop != nil
 }
 
+func (p *RoomView) IsSetAzul() bool {
+	return p.Azul != nil
+}
+
+func (p *RoomView) IsSetCatan() bool {
+	return p.Catan != nil
+}
+
 func (p *RoomView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1619,6 +1701,8 @@ var fieldIDToName_RoomView = map[int16]string{
 	13: "hive",
 	14: "onitama",
 	15: "cantstop",
+	16: "azul",
+	17: "catan",
 }
 
 type ServerMessage struct {

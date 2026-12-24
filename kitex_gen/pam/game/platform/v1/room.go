@@ -886,6 +886,44 @@ var fieldIDToName_AzulRoomMetrics = map[int16]string{
 	2: "progressTotal",
 }
 
+type TicketToRideRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewTicketToRideRoomMetrics() *TicketToRideRoomMetrics {
+	return &TicketToRideRoomMetrics{}
+}
+
+func (p *TicketToRideRoomMetrics) InitDefault() {
+}
+
+func (p *TicketToRideRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *TicketToRideRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *TicketToRideRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *TicketToRideRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *TicketToRideRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("TicketToRideRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_TicketToRideRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type CatanRoomMetrics struct {
 	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
 	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
@@ -1613,23 +1651,24 @@ var fieldIDToName_StartNextMatchResp = map[int16]string{
 }
 
 type RoomMetrics struct {
-	Acquire    *AcquireRoomMetrics    `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomMetrics" json:"acquire,omitempty"`
-	Davinci    *DavinciRoomMetrics    `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomMetrics" json:"davinci,omitempty"`
-	Splendor   *SplendorRoomMetrics   `thrift:"splendor,3,optional" frugal:"3,optional,SplendorRoomMetrics" json:"splendor,omitempty"`
-	Yinsh      *YinshRoomMetrics      `thrift:"yinsh,4,optional" frugal:"4,optional,YinshRoomMetrics" json:"yinsh,omitempty"`
-	Othello    *OthelloRoomMetrics    `thrift:"othello,5,optional" frugal:"5,optional,OthelloRoomMetrics" json:"othello,omitempty"`
-	Fugitive   *FugitiveRoomMetrics   `thrift:"fugitive,6,optional" frugal:"6,optional,FugitiveRoomMetrics" json:"fugitive,omitempty"`
-	Warchest   *WarChestRoomMetrics   `thrift:"warchest,7,optional" frugal:"7,optional,WarChestRoomMetrics" json:"warchest,omitempty"`
-	Quoridor   *QuoridorRoomMetrics   `thrift:"quoridor,8,optional" frugal:"8,optional,QuoridorRoomMetrics" json:"quoridor,omitempty"`
-	Loveletter *LoveLetterRoomMetrics `thrift:"loveletter,9,optional" frugal:"9,optional,LoveLetterRoomMetrics" json:"loveletter,omitempty"`
-	Sixnimmt   *SixNimmtRoomMetrics   `thrift:"sixnimmt,10,optional" frugal:"10,optional,SixNimmtRoomMetrics" json:"sixnimmt,omitempty"`
-	Hex        *HexRoomMetrics        `thrift:"hex,11,optional" frugal:"11,optional,HexRoomMetrics" json:"hex,omitempty"`
-	ForSale    *ForSaleRoomMetrics    `thrift:"forSale,12,optional" frugal:"12,optional,ForSaleRoomMetrics" json:"forSale,omitempty"`
-	Hive       *HiveRoomMetrics       `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomMetrics" json:"hive,omitempty"`
-	Onitama    *OnitamaRoomMetrics    `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomMetrics" json:"onitama,omitempty"`
-	Cantstop   *CantStopRoomMetrics   `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomMetrics" json:"cantstop,omitempty"`
-	Azul       *AzulRoomMetrics       `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomMetrics" json:"azul,omitempty"`
-	Catan      *CatanRoomMetrics      `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomMetrics" json:"catan,omitempty"`
+	Acquire      *AcquireRoomMetrics      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomMetrics" json:"acquire,omitempty"`
+	Davinci      *DavinciRoomMetrics      `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomMetrics" json:"davinci,omitempty"`
+	Splendor     *SplendorRoomMetrics     `thrift:"splendor,3,optional" frugal:"3,optional,SplendorRoomMetrics" json:"splendor,omitempty"`
+	Yinsh        *YinshRoomMetrics        `thrift:"yinsh,4,optional" frugal:"4,optional,YinshRoomMetrics" json:"yinsh,omitempty"`
+	Othello      *OthelloRoomMetrics      `thrift:"othello,5,optional" frugal:"5,optional,OthelloRoomMetrics" json:"othello,omitempty"`
+	Fugitive     *FugitiveRoomMetrics     `thrift:"fugitive,6,optional" frugal:"6,optional,FugitiveRoomMetrics" json:"fugitive,omitempty"`
+	Warchest     *WarChestRoomMetrics     `thrift:"warchest,7,optional" frugal:"7,optional,WarChestRoomMetrics" json:"warchest,omitempty"`
+	Quoridor     *QuoridorRoomMetrics     `thrift:"quoridor,8,optional" frugal:"8,optional,QuoridorRoomMetrics" json:"quoridor,omitempty"`
+	Loveletter   *LoveLetterRoomMetrics   `thrift:"loveletter,9,optional" frugal:"9,optional,LoveLetterRoomMetrics" json:"loveletter,omitempty"`
+	Sixnimmt     *SixNimmtRoomMetrics     `thrift:"sixnimmt,10,optional" frugal:"10,optional,SixNimmtRoomMetrics" json:"sixnimmt,omitempty"`
+	Hex          *HexRoomMetrics          `thrift:"hex,11,optional" frugal:"11,optional,HexRoomMetrics" json:"hex,omitempty"`
+	ForSale      *ForSaleRoomMetrics      `thrift:"forSale,12,optional" frugal:"12,optional,ForSaleRoomMetrics" json:"forSale,omitempty"`
+	Hive         *HiveRoomMetrics         `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomMetrics" json:"hive,omitempty"`
+	Onitama      *OnitamaRoomMetrics      `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomMetrics" json:"onitama,omitempty"`
+	Cantstop     *CantStopRoomMetrics     `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomMetrics" json:"cantstop,omitempty"`
+	Azul         *AzulRoomMetrics         `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomMetrics" json:"azul,omitempty"`
+	Catan        *CatanRoomMetrics        `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomMetrics" json:"catan,omitempty"`
+	Tickettoride *TicketToRideRoomMetrics `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomMetrics" json:"tickettoride,omitempty"`
 }
 
 func NewRoomMetrics() *RoomMetrics {
@@ -1791,6 +1830,15 @@ func (p *RoomMetrics) GetCatan() (v *CatanRoomMetrics) {
 	}
 	return p.Catan
 }
+
+var RoomMetrics_Tickettoride_DEFAULT *TicketToRideRoomMetrics
+
+func (p *RoomMetrics) GetTickettoride() (v *TicketToRideRoomMetrics) {
+	if !p.IsSetTickettoride() {
+		return RoomMetrics_Tickettoride_DEFAULT
+	}
+	return p.Tickettoride
+}
 func (p *RoomMetrics) SetAcquire(val *AcquireRoomMetrics) {
 	p.Acquire = val
 }
@@ -1841,6 +1889,9 @@ func (p *RoomMetrics) SetAzul(val *AzulRoomMetrics) {
 }
 func (p *RoomMetrics) SetCatan(val *CatanRoomMetrics) {
 	p.Catan = val
+}
+func (p *RoomMetrics) SetTickettoride(val *TicketToRideRoomMetrics) {
+	p.Tickettoride = val
 }
 
 func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
@@ -1894,6 +1945,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetCatan() {
+		count++
+	}
+	if p.IsSetTickettoride() {
 		count++
 	}
 	return count
@@ -1967,6 +2021,10 @@ func (p *RoomMetrics) IsSetCatan() bool {
 	return p.Catan != nil
 }
 
+func (p *RoomMetrics) IsSetTickettoride() bool {
+	return p.Tickettoride != nil
+}
+
 func (p *RoomMetrics) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1992,4 +2050,5 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	15: "cantstop",
 	16: "azul",
 	17: "catan",
+	19: "tickettoride",
 }

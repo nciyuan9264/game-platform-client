@@ -894,6 +894,7 @@ type ClientCommandPayload struct {
 	Azul         *AzulCommandPayload         `thrift:"azul,17,optional" frugal:"17,optional,AzulCommandPayload" json:"azul,omitempty"`
 	Catan        *CatanCommandPayload        `thrift:"catan,18,optional" frugal:"18,optional,CatanCommandPayload" json:"catan,omitempty"`
 	Tickettoride *TicketToRideCommandPayload `thrift:"tickettoride,20,optional" frugal:"20,optional,TicketToRideCommandPayload" json:"tickettoride,omitempty"`
+	Sevenwonders *SevenWondersCommandPayload `thrift:"sevenwonders,21,optional" frugal:"21,optional,SevenWondersCommandPayload" json:"sevenwonders,omitempty"`
 }
 
 func NewClientCommandPayload() *ClientCommandPayload {
@@ -1073,6 +1074,15 @@ func (p *ClientCommandPayload) GetTickettoride() (v *TicketToRideCommandPayload)
 	}
 	return p.Tickettoride
 }
+
+var ClientCommandPayload_Sevenwonders_DEFAULT *SevenWondersCommandPayload
+
+func (p *ClientCommandPayload) GetSevenwonders() (v *SevenWondersCommandPayload) {
+	if !p.IsSetSevenwonders() {
+		return ClientCommandPayload_Sevenwonders_DEFAULT
+	}
+	return p.Sevenwonders
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1129,6 +1139,9 @@ func (p *ClientCommandPayload) SetCatan(val *CatanCommandPayload) {
 }
 func (p *ClientCommandPayload) SetTickettoride(val *TicketToRideCommandPayload) {
 	p.Tickettoride = val
+}
+func (p *ClientCommandPayload) SetSevenwonders(val *SevenWondersCommandPayload) {
+	p.Sevenwonders = val
 }
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
@@ -1188,6 +1201,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetTickettoride() {
+		count++
+	}
+	if p.IsSetSevenwonders() {
 		count++
 	}
 	return count
@@ -1269,6 +1285,10 @@ func (p *ClientCommandPayload) IsSetTickettoride() bool {
 	return p.Tickettoride != nil
 }
 
+func (p *ClientCommandPayload) IsSetSevenwonders() bool {
+	return p.Sevenwonders != nil
+}
+
 func (p *ClientCommandPayload) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1296,6 +1316,7 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	17: "azul",
 	18: "catan",
 	20: "tickettoride",
+	21: "sevenwonders",
 }
 
 type MatchSetupView struct {
@@ -1363,6 +1384,7 @@ type RoomView struct {
 	Azul         *AzulRoomView         `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomView" json:"azul,omitempty"`
 	Catan        *CatanRoomView        `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomView" json:"catan,omitempty"`
 	Tickettoride *TicketToRideRoomView `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomView" json:"tickettoride,omitempty"`
+	Sevenwonders *SevenWondersRoomView `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomView" json:"sevenwonders,omitempty"`
 }
 
 func NewRoomView() *RoomView {
@@ -1533,6 +1555,15 @@ func (p *RoomView) GetTickettoride() (v *TicketToRideRoomView) {
 	}
 	return p.Tickettoride
 }
+
+var RoomView_Sevenwonders_DEFAULT *SevenWondersRoomView
+
+func (p *RoomView) GetSevenwonders() (v *SevenWondersRoomView) {
+	if !p.IsSetSevenwonders() {
+		return RoomView_Sevenwonders_DEFAULT
+	}
+	return p.Sevenwonders
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1586,6 +1617,9 @@ func (p *RoomView) SetCatan(val *CatanRoomView) {
 }
 func (p *RoomView) SetTickettoride(val *TicketToRideRoomView) {
 	p.Tickettoride = val
+}
+func (p *RoomView) SetSevenwonders(val *SevenWondersRoomView) {
+	p.Sevenwonders = val
 }
 
 func (p *RoomView) CountSetFieldsRoomView() int {
@@ -1642,6 +1676,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetTickettoride() {
+		count++
+	}
+	if p.IsSetSevenwonders() {
 		count++
 	}
 	return count
@@ -1719,6 +1756,10 @@ func (p *RoomView) IsSetTickettoride() bool {
 	return p.Tickettoride != nil
 }
 
+func (p *RoomView) IsSetSevenwonders() bool {
+	return p.Sevenwonders != nil
+}
+
 func (p *RoomView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1745,6 +1786,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	16: "azul",
 	17: "catan",
 	19: "tickettoride",
+	20: "sevenwonders",
 }
 
 type ServerMessage struct {

@@ -1650,6 +1650,44 @@ var fieldIDToName_StartNextMatchResp = map[int16]string{
 	3: "data",
 }
 
+type SevenWondersRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewSevenWondersRoomMetrics() *SevenWondersRoomMetrics {
+	return &SevenWondersRoomMetrics{}
+}
+
+func (p *SevenWondersRoomMetrics) InitDefault() {
+}
+
+func (p *SevenWondersRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *SevenWondersRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *SevenWondersRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *SevenWondersRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *SevenWondersRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("SevenWondersRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_SevenWondersRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type RoomMetrics struct {
 	Acquire      *AcquireRoomMetrics      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomMetrics" json:"acquire,omitempty"`
 	Davinci      *DavinciRoomMetrics      `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomMetrics" json:"davinci,omitempty"`
@@ -1669,6 +1707,7 @@ type RoomMetrics struct {
 	Azul         *AzulRoomMetrics         `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomMetrics" json:"azul,omitempty"`
 	Catan        *CatanRoomMetrics        `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomMetrics" json:"catan,omitempty"`
 	Tickettoride *TicketToRideRoomMetrics `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomMetrics" json:"tickettoride,omitempty"`
+	Sevenwonders *SevenWondersRoomMetrics `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomMetrics" json:"sevenwonders,omitempty"`
 }
 
 func NewRoomMetrics() *RoomMetrics {
@@ -1839,6 +1878,15 @@ func (p *RoomMetrics) GetTickettoride() (v *TicketToRideRoomMetrics) {
 	}
 	return p.Tickettoride
 }
+
+var RoomMetrics_Sevenwonders_DEFAULT *SevenWondersRoomMetrics
+
+func (p *RoomMetrics) GetSevenwonders() (v *SevenWondersRoomMetrics) {
+	if !p.IsSetSevenwonders() {
+		return RoomMetrics_Sevenwonders_DEFAULT
+	}
+	return p.Sevenwonders
+}
 func (p *RoomMetrics) SetAcquire(val *AcquireRoomMetrics) {
 	p.Acquire = val
 }
@@ -1892,6 +1940,9 @@ func (p *RoomMetrics) SetCatan(val *CatanRoomMetrics) {
 }
 func (p *RoomMetrics) SetTickettoride(val *TicketToRideRoomMetrics) {
 	p.Tickettoride = val
+}
+func (p *RoomMetrics) SetSevenwonders(val *SevenWondersRoomMetrics) {
+	p.Sevenwonders = val
 }
 
 func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
@@ -1948,6 +1999,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetTickettoride() {
+		count++
+	}
+	if p.IsSetSevenwonders() {
 		count++
 	}
 	return count
@@ -2025,6 +2079,10 @@ func (p *RoomMetrics) IsSetTickettoride() bool {
 	return p.Tickettoride != nil
 }
 
+func (p *RoomMetrics) IsSetSevenwonders() bool {
+	return p.Sevenwonders != nil
+}
+
 func (p *RoomMetrics) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2051,4 +2109,5 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	16: "azul",
 	17: "catan",
 	19: "tickettoride",
+	20: "sevenwonders",
 }

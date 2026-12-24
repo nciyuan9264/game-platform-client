@@ -891,6 +891,7 @@ type ClientCommandPayload struct {
 	Hive       *HiveCommandPayload       `thrift:"hive,14,optional" frugal:"14,optional,HiveCommandPayload" json:"hive,omitempty"`
 	Onitama    *OnitamaCommandPayload    `thrift:"onitama,15,optional" frugal:"15,optional,OnitamaCommandPayload" json:"onitama,omitempty"`
 	Cantstop   *CantStopCommandPayload   `thrift:"cantstop,16,optional" frugal:"16,optional,CantStopCommandPayload" json:"cantstop,omitempty"`
+	Azul       *AzulCommandPayload       `thrift:"azul,17,optional" frugal:"17,optional,AzulCommandPayload" json:"azul,omitempty"`
 }
 
 func NewClientCommandPayload() *ClientCommandPayload {
@@ -1043,6 +1044,15 @@ func (p *ClientCommandPayload) GetCantstop() (v *CantStopCommandPayload) {
 	}
 	return p.Cantstop
 }
+
+var ClientCommandPayload_Azul_DEFAULT *AzulCommandPayload
+
+func (p *ClientCommandPayload) GetAzul() (v *AzulCommandPayload) {
+	if !p.IsSetAzul() {
+		return ClientCommandPayload_Azul_DEFAULT
+	}
+	return p.Azul
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1090,6 +1100,9 @@ func (p *ClientCommandPayload) SetOnitama(val *OnitamaCommandPayload) {
 }
 func (p *ClientCommandPayload) SetCantstop(val *CantStopCommandPayload) {
 	p.Cantstop = val
+}
+func (p *ClientCommandPayload) SetAzul(val *AzulCommandPayload) {
+	p.Azul = val
 }
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
@@ -1140,6 +1153,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetCantstop() {
+		count++
+	}
+	if p.IsSetAzul() {
 		count++
 	}
 	return count
@@ -1209,6 +1225,10 @@ func (p *ClientCommandPayload) IsSetCantstop() bool {
 	return p.Cantstop != nil
 }
 
+func (p *ClientCommandPayload) IsSetAzul() bool {
+	return p.Azul != nil
+}
+
 func (p *ClientCommandPayload) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1233,6 +1253,7 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	14: "hive",
 	15: "onitama",
 	16: "cantstop",
+	17: "azul",
 }
 
 type MatchSetupView struct {
@@ -1297,6 +1318,7 @@ type RoomView struct {
 	Hive       *HiveRoomView       `thrift:"hive,13,optional" frugal:"13,optional,HiveRoomView" json:"hive,omitempty"`
 	Onitama    *OnitamaRoomView    `thrift:"onitama,14,optional" frugal:"14,optional,OnitamaRoomView" json:"onitama,omitempty"`
 	Cantstop   *CantStopRoomView   `thrift:"cantstop,15,optional" frugal:"15,optional,CantStopRoomView" json:"cantstop,omitempty"`
+	Azul       *AzulRoomView       `thrift:"azul,16,optional" frugal:"16,optional,AzulRoomView" json:"azul,omitempty"`
 }
 
 func NewRoomView() *RoomView {
@@ -1440,6 +1462,15 @@ func (p *RoomView) GetCantstop() (v *CantStopRoomView) {
 	}
 	return p.Cantstop
 }
+
+var RoomView_Azul_DEFAULT *AzulRoomView
+
+func (p *RoomView) GetAzul() (v *AzulRoomView) {
+	if !p.IsSetAzul() {
+		return RoomView_Azul_DEFAULT
+	}
+	return p.Azul
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1484,6 +1515,9 @@ func (p *RoomView) SetOnitama(val *OnitamaRoomView) {
 }
 func (p *RoomView) SetCantstop(val *CantStopRoomView) {
 	p.Cantstop = val
+}
+func (p *RoomView) SetAzul(val *AzulRoomView) {
+	p.Azul = val
 }
 
 func (p *RoomView) CountSetFieldsRoomView() int {
@@ -1531,6 +1565,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetCantstop() {
+		count++
+	}
+	if p.IsSetAzul() {
 		count++
 	}
 	return count
@@ -1596,6 +1633,10 @@ func (p *RoomView) IsSetCantstop() bool {
 	return p.Cantstop != nil
 }
 
+func (p *RoomView) IsSetAzul() bool {
+	return p.Azul != nil
+}
+
 func (p *RoomView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1619,6 +1660,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	13: "hive",
 	14: "onitama",
 	15: "cantstop",
+	16: "azul",
 }
 
 type ServerMessage struct {

@@ -2547,6 +2547,7 @@ type ReplaySnapshot struct {
 	Azul         *AzulReplaySnapshot         `thrift:"azul,14,optional" frugal:"14,optional,AzulReplaySnapshot" json:"azul,omitempty"`
 	Catan        *CatanReplaySnapshot        `thrift:"catan,15,optional" frugal:"15,optional,CatanReplaySnapshot" json:"catan,omitempty"`
 	Tickettoride *TicketToRideReplaySnapshot `thrift:"tickettoride,17,optional" frugal:"17,optional,TicketToRideReplaySnapshot" json:"tickettoride,omitempty"`
+	Sevenwonders *SevenWondersReplaySnapshot `thrift:"sevenwonders,18,optional" frugal:"18,optional,SevenWondersReplaySnapshot" json:"sevenwonders,omitempty"`
 }
 
 func NewReplaySnapshot() *ReplaySnapshot {
@@ -2699,6 +2700,15 @@ func (p *ReplaySnapshot) GetTickettoride() (v *TicketToRideReplaySnapshot) {
 	}
 	return p.Tickettoride
 }
+
+var ReplaySnapshot_Sevenwonders_DEFAULT *SevenWondersReplaySnapshot
+
+func (p *ReplaySnapshot) GetSevenwonders() (v *SevenWondersReplaySnapshot) {
+	if !p.IsSetSevenwonders() {
+		return ReplaySnapshot_Sevenwonders_DEFAULT
+	}
+	return p.Sevenwonders
+}
 func (p *ReplaySnapshot) SetAcquire(val *AcquireReplaySnapshot) {
 	p.Acquire = val
 }
@@ -2746,6 +2756,9 @@ func (p *ReplaySnapshot) SetCatan(val *CatanReplaySnapshot) {
 }
 func (p *ReplaySnapshot) SetTickettoride(val *TicketToRideReplaySnapshot) {
 	p.Tickettoride = val
+}
+func (p *ReplaySnapshot) SetSevenwonders(val *SevenWondersReplaySnapshot) {
+	p.Sevenwonders = val
 }
 
 func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
@@ -2796,6 +2809,9 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	if p.IsSetTickettoride() {
+		count++
+	}
+	if p.IsSetSevenwonders() {
 		count++
 	}
 	return count
@@ -2865,6 +2881,10 @@ func (p *ReplaySnapshot) IsSetTickettoride() bool {
 	return p.Tickettoride != nil
 }
 
+func (p *ReplaySnapshot) IsSetSevenwonders() bool {
+	return p.Sevenwonders != nil
+}
+
 func (p *ReplaySnapshot) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2889,4 +2909,5 @@ var fieldIDToName_ReplaySnapshot = map[int16]string{
 	14: "azul",
 	15: "catan",
 	17: "tickettoride",
+	18: "sevenwonders",
 }

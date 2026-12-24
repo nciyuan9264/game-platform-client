@@ -2531,21 +2531,22 @@ var fieldIDToName_LeaderboardMetric = map[int16]string{
 }
 
 type ReplaySnapshot struct {
-	Acquire    *AcquireReplaySnapshot    `thrift:"acquire,1,optional" frugal:"1,optional,AcquireReplaySnapshot" json:"acquire,omitempty"`
-	Splendor   *SplendorReplaySnapshot   `thrift:"splendor,2,optional" frugal:"2,optional,SplendorReplaySnapshot" json:"splendor,omitempty"`
-	Yinsh      *YinshReplaySnapshot      `thrift:"yinsh,3,optional" frugal:"3,optional,YinshReplaySnapshot" json:"yinsh,omitempty"`
-	Othello    *OthelloReplaySnapshot    `thrift:"othello,4,optional" frugal:"4,optional,OthelloReplaySnapshot" json:"othello,omitempty"`
-	Warchest   *WarChestReplaySnapshot   `thrift:"warchest,5,optional" frugal:"5,optional,WarChestReplaySnapshot" json:"warchest,omitempty"`
-	Quoridor   *QuoridorReplaySnapshot   `thrift:"quoridor,6,optional" frugal:"6,optional,QuoridorReplaySnapshot" json:"quoridor,omitempty"`
-	Loveletter *LoveLetterReplaySnapshot `thrift:"loveletter,7,optional" frugal:"7,optional,LoveLetterReplaySnapshot" json:"loveletter,omitempty"`
-	Sixnimmt   *SixNimmtReplaySnapshot   `thrift:"sixnimmt,8,optional" frugal:"8,optional,SixNimmtReplaySnapshot" json:"sixnimmt,omitempty"`
-	Hex        *HexReplaySnapshot        `thrift:"hex,9,optional" frugal:"9,optional,HexReplaySnapshot" json:"hex,omitempty"`
-	ForSale    *ForSaleReplaySnapshot    `thrift:"forSale,10,optional" frugal:"10,optional,ForSaleReplaySnapshot" json:"forSale,omitempty"`
-	Hive       *HiveReplaySnapshot       `thrift:"hive,11,optional" frugal:"11,optional,HiveReplaySnapshot" json:"hive,omitempty"`
-	Onitama    *OnitamaReplaySnapshot    `thrift:"onitama,12,optional" frugal:"12,optional,OnitamaReplaySnapshot" json:"onitama,omitempty"`
-	Cantstop   *CantStopReplaySnapshot   `thrift:"cantstop,13,optional" frugal:"13,optional,CantStopReplaySnapshot" json:"cantstop,omitempty"`
-	Azul       *AzulReplaySnapshot       `thrift:"azul,14,optional" frugal:"14,optional,AzulReplaySnapshot" json:"azul,omitempty"`
-	Catan      *CatanReplaySnapshot      `thrift:"catan,15,optional" frugal:"15,optional,CatanReplaySnapshot" json:"catan,omitempty"`
+	Acquire      *AcquireReplaySnapshot      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireReplaySnapshot" json:"acquire,omitempty"`
+	Splendor     *SplendorReplaySnapshot     `thrift:"splendor,2,optional" frugal:"2,optional,SplendorReplaySnapshot" json:"splendor,omitempty"`
+	Yinsh        *YinshReplaySnapshot        `thrift:"yinsh,3,optional" frugal:"3,optional,YinshReplaySnapshot" json:"yinsh,omitempty"`
+	Othello      *OthelloReplaySnapshot      `thrift:"othello,4,optional" frugal:"4,optional,OthelloReplaySnapshot" json:"othello,omitempty"`
+	Warchest     *WarChestReplaySnapshot     `thrift:"warchest,5,optional" frugal:"5,optional,WarChestReplaySnapshot" json:"warchest,omitempty"`
+	Quoridor     *QuoridorReplaySnapshot     `thrift:"quoridor,6,optional" frugal:"6,optional,QuoridorReplaySnapshot" json:"quoridor,omitempty"`
+	Loveletter   *LoveLetterReplaySnapshot   `thrift:"loveletter,7,optional" frugal:"7,optional,LoveLetterReplaySnapshot" json:"loveletter,omitempty"`
+	Sixnimmt     *SixNimmtReplaySnapshot     `thrift:"sixnimmt,8,optional" frugal:"8,optional,SixNimmtReplaySnapshot" json:"sixnimmt,omitempty"`
+	Hex          *HexReplaySnapshot          `thrift:"hex,9,optional" frugal:"9,optional,HexReplaySnapshot" json:"hex,omitempty"`
+	ForSale      *ForSaleReplaySnapshot      `thrift:"forSale,10,optional" frugal:"10,optional,ForSaleReplaySnapshot" json:"forSale,omitempty"`
+	Hive         *HiveReplaySnapshot         `thrift:"hive,11,optional" frugal:"11,optional,HiveReplaySnapshot" json:"hive,omitempty"`
+	Onitama      *OnitamaReplaySnapshot      `thrift:"onitama,12,optional" frugal:"12,optional,OnitamaReplaySnapshot" json:"onitama,omitempty"`
+	Cantstop     *CantStopReplaySnapshot     `thrift:"cantstop,13,optional" frugal:"13,optional,CantStopReplaySnapshot" json:"cantstop,omitempty"`
+	Azul         *AzulReplaySnapshot         `thrift:"azul,14,optional" frugal:"14,optional,AzulReplaySnapshot" json:"azul,omitempty"`
+	Catan        *CatanReplaySnapshot        `thrift:"catan,15,optional" frugal:"15,optional,CatanReplaySnapshot" json:"catan,omitempty"`
+	Tickettoride *TicketToRideReplaySnapshot `thrift:"tickettoride,17,optional" frugal:"17,optional,TicketToRideReplaySnapshot" json:"tickettoride,omitempty"`
 }
 
 func NewReplaySnapshot() *ReplaySnapshot {
@@ -2689,6 +2690,15 @@ func (p *ReplaySnapshot) GetCatan() (v *CatanReplaySnapshot) {
 	}
 	return p.Catan
 }
+
+var ReplaySnapshot_Tickettoride_DEFAULT *TicketToRideReplaySnapshot
+
+func (p *ReplaySnapshot) GetTickettoride() (v *TicketToRideReplaySnapshot) {
+	if !p.IsSetTickettoride() {
+		return ReplaySnapshot_Tickettoride_DEFAULT
+	}
+	return p.Tickettoride
+}
 func (p *ReplaySnapshot) SetAcquire(val *AcquireReplaySnapshot) {
 	p.Acquire = val
 }
@@ -2733,6 +2743,9 @@ func (p *ReplaySnapshot) SetAzul(val *AzulReplaySnapshot) {
 }
 func (p *ReplaySnapshot) SetCatan(val *CatanReplaySnapshot) {
 	p.Catan = val
+}
+func (p *ReplaySnapshot) SetTickettoride(val *TicketToRideReplaySnapshot) {
+	p.Tickettoride = val
 }
 
 func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
@@ -2780,6 +2793,9 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	if p.IsSetCatan() {
+		count++
+	}
+	if p.IsSetTickettoride() {
 		count++
 	}
 	return count
@@ -2845,6 +2861,10 @@ func (p *ReplaySnapshot) IsSetCatan() bool {
 	return p.Catan != nil
 }
 
+func (p *ReplaySnapshot) IsSetTickettoride() bool {
+	return p.Tickettoride != nil
+}
+
 func (p *ReplaySnapshot) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2868,4 +2888,5 @@ var fieldIDToName_ReplaySnapshot = map[int16]string{
 	13: "cantstop",
 	14: "azul",
 	15: "catan",
+	17: "tickettoride",
 }

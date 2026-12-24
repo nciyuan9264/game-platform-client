@@ -895,6 +895,7 @@ type ClientCommandPayload struct {
 	Catan        *CatanCommandPayload        `thrift:"catan,18,optional" frugal:"18,optional,CatanCommandPayload" json:"catan,omitempty"`
 	Tickettoride *TicketToRideCommandPayload `thrift:"tickettoride,20,optional" frugal:"20,optional,TicketToRideCommandPayload" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersCommandPayload `thrift:"sevenwonders,21,optional" frugal:"21,optional,SevenWondersCommandPayload" json:"sevenwonders,omitempty"`
+	Yahtzee      *YahtzeeCommandPayload      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeCommandPayload" json:"yahtzee,omitempty"`
 }
 
 func NewClientCommandPayload() *ClientCommandPayload {
@@ -1083,6 +1084,15 @@ func (p *ClientCommandPayload) GetSevenwonders() (v *SevenWondersCommandPayload)
 	}
 	return p.Sevenwonders
 }
+
+var ClientCommandPayload_Yahtzee_DEFAULT *YahtzeeCommandPayload
+
+func (p *ClientCommandPayload) GetYahtzee() (v *YahtzeeCommandPayload) {
+	if !p.IsSetYahtzee() {
+		return ClientCommandPayload_Yahtzee_DEFAULT
+	}
+	return p.Yahtzee
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1142,6 +1152,9 @@ func (p *ClientCommandPayload) SetTickettoride(val *TicketToRideCommandPayload) 
 }
 func (p *ClientCommandPayload) SetSevenwonders(val *SevenWondersCommandPayload) {
 	p.Sevenwonders = val
+}
+func (p *ClientCommandPayload) SetYahtzee(val *YahtzeeCommandPayload) {
+	p.Yahtzee = val
 }
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
@@ -1204,6 +1217,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetSevenwonders() {
+		count++
+	}
+	if p.IsSetYahtzee() {
 		count++
 	}
 	return count
@@ -1289,6 +1305,10 @@ func (p *ClientCommandPayload) IsSetSevenwonders() bool {
 	return p.Sevenwonders != nil
 }
 
+func (p *ClientCommandPayload) IsSetYahtzee() bool {
+	return p.Yahtzee != nil
+}
+
 func (p *ClientCommandPayload) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1317,6 +1337,7 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	18: "catan",
 	20: "tickettoride",
 	21: "sevenwonders",
+	30: "yahtzee",
 }
 
 type MatchSetupView struct {
@@ -1385,6 +1406,7 @@ type RoomView struct {
 	Catan        *CatanRoomView        `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomView" json:"catan,omitempty"`
 	Tickettoride *TicketToRideRoomView `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomView" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersRoomView `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomView" json:"sevenwonders,omitempty"`
+	Yahtzee      *YahtzeeRoomView      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomView" json:"yahtzee,omitempty"`
 }
 
 func NewRoomView() *RoomView {
@@ -1564,6 +1586,15 @@ func (p *RoomView) GetSevenwonders() (v *SevenWondersRoomView) {
 	}
 	return p.Sevenwonders
 }
+
+var RoomView_Yahtzee_DEFAULT *YahtzeeRoomView
+
+func (p *RoomView) GetYahtzee() (v *YahtzeeRoomView) {
+	if !p.IsSetYahtzee() {
+		return RoomView_Yahtzee_DEFAULT
+	}
+	return p.Yahtzee
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1620,6 +1651,9 @@ func (p *RoomView) SetTickettoride(val *TicketToRideRoomView) {
 }
 func (p *RoomView) SetSevenwonders(val *SevenWondersRoomView) {
 	p.Sevenwonders = val
+}
+func (p *RoomView) SetYahtzee(val *YahtzeeRoomView) {
+	p.Yahtzee = val
 }
 
 func (p *RoomView) CountSetFieldsRoomView() int {
@@ -1679,6 +1713,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetSevenwonders() {
+		count++
+	}
+	if p.IsSetYahtzee() {
 		count++
 	}
 	return count
@@ -1760,6 +1797,10 @@ func (p *RoomView) IsSetSevenwonders() bool {
 	return p.Sevenwonders != nil
 }
 
+func (p *RoomView) IsSetYahtzee() bool {
+	return p.Yahtzee != nil
+}
+
 func (p *RoomView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1787,6 +1828,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	17: "catan",
 	19: "tickettoride",
 	20: "sevenwonders",
+	30: "yahtzee",
 }
 
 type ServerMessage struct {

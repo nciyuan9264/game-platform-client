@@ -1688,6 +1688,44 @@ var fieldIDToName_SevenWondersRoomMetrics = map[int16]string{
 	2: "progressTotal",
 }
 
+type YahtzeeRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewYahtzeeRoomMetrics() *YahtzeeRoomMetrics {
+	return &YahtzeeRoomMetrics{}
+}
+
+func (p *YahtzeeRoomMetrics) InitDefault() {
+}
+
+func (p *YahtzeeRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *YahtzeeRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *YahtzeeRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *YahtzeeRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *YahtzeeRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("YahtzeeRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_YahtzeeRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type RoomMetrics struct {
 	Acquire      *AcquireRoomMetrics      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomMetrics" json:"acquire,omitempty"`
 	Davinci      *DavinciRoomMetrics      `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomMetrics" json:"davinci,omitempty"`
@@ -1708,6 +1746,7 @@ type RoomMetrics struct {
 	Catan        *CatanRoomMetrics        `thrift:"catan,17,optional" frugal:"17,optional,CatanRoomMetrics" json:"catan,omitempty"`
 	Tickettoride *TicketToRideRoomMetrics `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomMetrics" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersRoomMetrics `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomMetrics" json:"sevenwonders,omitempty"`
+	Yahtzee      *YahtzeeRoomMetrics      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomMetrics" json:"yahtzee,omitempty"`
 }
 
 func NewRoomMetrics() *RoomMetrics {
@@ -1887,6 +1926,15 @@ func (p *RoomMetrics) GetSevenwonders() (v *SevenWondersRoomMetrics) {
 	}
 	return p.Sevenwonders
 }
+
+var RoomMetrics_Yahtzee_DEFAULT *YahtzeeRoomMetrics
+
+func (p *RoomMetrics) GetYahtzee() (v *YahtzeeRoomMetrics) {
+	if !p.IsSetYahtzee() {
+		return RoomMetrics_Yahtzee_DEFAULT
+	}
+	return p.Yahtzee
+}
 func (p *RoomMetrics) SetAcquire(val *AcquireRoomMetrics) {
 	p.Acquire = val
 }
@@ -1943,6 +1991,9 @@ func (p *RoomMetrics) SetTickettoride(val *TicketToRideRoomMetrics) {
 }
 func (p *RoomMetrics) SetSevenwonders(val *SevenWondersRoomMetrics) {
 	p.Sevenwonders = val
+}
+func (p *RoomMetrics) SetYahtzee(val *YahtzeeRoomMetrics) {
+	p.Yahtzee = val
 }
 
 func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
@@ -2002,6 +2053,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetSevenwonders() {
+		count++
+	}
+	if p.IsSetYahtzee() {
 		count++
 	}
 	return count
@@ -2083,6 +2137,10 @@ func (p *RoomMetrics) IsSetSevenwonders() bool {
 	return p.Sevenwonders != nil
 }
 
+func (p *RoomMetrics) IsSetYahtzee() bool {
+	return p.Yahtzee != nil
+}
+
 func (p *RoomMetrics) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2110,4 +2168,5 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	17: "catan",
 	19: "tickettoride",
 	20: "sevenwonders",
+	30: "yahtzee",
 }

@@ -2548,6 +2548,7 @@ type ReplaySnapshot struct {
 	Catan        *CatanReplaySnapshot        `thrift:"catan,15,optional" frugal:"15,optional,CatanReplaySnapshot" json:"catan,omitempty"`
 	Tickettoride *TicketToRideReplaySnapshot `thrift:"tickettoride,17,optional" frugal:"17,optional,TicketToRideReplaySnapshot" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersReplaySnapshot `thrift:"sevenwonders,18,optional" frugal:"18,optional,SevenWondersReplaySnapshot" json:"sevenwonders,omitempty"`
+	Yahtzee      *YahtzeeReplaySnapshot      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeReplaySnapshot" json:"yahtzee,omitempty"`
 }
 
 func NewReplaySnapshot() *ReplaySnapshot {
@@ -2709,6 +2710,15 @@ func (p *ReplaySnapshot) GetSevenwonders() (v *SevenWondersReplaySnapshot) {
 	}
 	return p.Sevenwonders
 }
+
+var ReplaySnapshot_Yahtzee_DEFAULT *YahtzeeReplaySnapshot
+
+func (p *ReplaySnapshot) GetYahtzee() (v *YahtzeeReplaySnapshot) {
+	if !p.IsSetYahtzee() {
+		return ReplaySnapshot_Yahtzee_DEFAULT
+	}
+	return p.Yahtzee
+}
 func (p *ReplaySnapshot) SetAcquire(val *AcquireReplaySnapshot) {
 	p.Acquire = val
 }
@@ -2759,6 +2769,9 @@ func (p *ReplaySnapshot) SetTickettoride(val *TicketToRideReplaySnapshot) {
 }
 func (p *ReplaySnapshot) SetSevenwonders(val *SevenWondersReplaySnapshot) {
 	p.Sevenwonders = val
+}
+func (p *ReplaySnapshot) SetYahtzee(val *YahtzeeReplaySnapshot) {
+	p.Yahtzee = val
 }
 
 func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
@@ -2812,6 +2825,9 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	if p.IsSetSevenwonders() {
+		count++
+	}
+	if p.IsSetYahtzee() {
 		count++
 	}
 	return count
@@ -2885,6 +2901,10 @@ func (p *ReplaySnapshot) IsSetSevenwonders() bool {
 	return p.Sevenwonders != nil
 }
 
+func (p *ReplaySnapshot) IsSetYahtzee() bool {
+	return p.Yahtzee != nil
+}
+
 func (p *ReplaySnapshot) String() string {
 	if p == nil {
 		return "<nil>"
@@ -2910,4 +2930,5 @@ var fieldIDToName_ReplaySnapshot = map[int16]string{
 	15: "catan",
 	17: "tickettoride",
 	18: "sevenwonders",
+	30: "yahtzee",
 }

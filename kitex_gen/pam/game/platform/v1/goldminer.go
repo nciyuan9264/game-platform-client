@@ -12,6 +12,7 @@ type GoldMinerRules struct {
 	Targets                 []int32 `thrift:"targets,3,required" frugal:"3,required,list<i32>" json:"targets"`
 	CooperativeTargets      []int32 `thrift:"cooperativeTargets,4,required" frugal:"4,required,list<i32>" json:"cooperativeTargets"`
 	CooperativeSharedWallet *bool   `thrift:"cooperativeSharedWallet,5,optional" frugal:"5,optional,bool" json:"cooperativeSharedWallet,omitempty"`
+	InstantHooks            *bool   `thrift:"instantHooks,6,optional" frugal:"6,optional,bool" json:"instantHooks,omitempty"`
 }
 
 func NewGoldMinerRules() *GoldMinerRules {
@@ -45,6 +46,15 @@ func (p *GoldMinerRules) GetCooperativeSharedWallet() (v bool) {
 	}
 	return *p.CooperativeSharedWallet
 }
+
+var GoldMinerRules_InstantHooks_DEFAULT bool
+
+func (p *GoldMinerRules) GetInstantHooks() (v bool) {
+	if !p.IsSetInstantHooks() {
+		return GoldMinerRules_InstantHooks_DEFAULT
+	}
+	return *p.InstantHooks
+}
 func (p *GoldMinerRules) SetRoundSeconds(val int32) {
 	p.RoundSeconds = val
 }
@@ -60,9 +70,16 @@ func (p *GoldMinerRules) SetCooperativeTargets(val []int32) {
 func (p *GoldMinerRules) SetCooperativeSharedWallet(val *bool) {
 	p.CooperativeSharedWallet = val
 }
+func (p *GoldMinerRules) SetInstantHooks(val *bool) {
+	p.InstantHooks = val
+}
 
 func (p *GoldMinerRules) IsSetCooperativeSharedWallet() bool {
 	return p.CooperativeSharedWallet != nil
+}
+
+func (p *GoldMinerRules) IsSetInstantHooks() bool {
+	return p.InstantHooks != nil
 }
 
 func (p *GoldMinerRules) String() string {
@@ -78,6 +95,7 @@ var fieldIDToName_GoldMinerRules = map[int16]string{
 	3: "targets",
 	4: "cooperativeTargets",
 	5: "cooperativeSharedWallet",
+	6: "instantHooks",
 }
 
 type GoldMinerSetup struct {
@@ -1019,8 +1037,10 @@ var fieldIDToName_GoldMinerRoomView = map[int16]string{
 }
 
 type GoldMinerActionPayload struct {
-	Round int32   `thrift:"round,1,required" frugal:"1,required,i32" json:"round"`
-	Item  *string `thrift:"item,2,optional" frugal:"2,optional,string" json:"item,omitempty"`
+	Round int32    `thrift:"round,1,required" frugal:"1,required,i32" json:"round"`
+	Item  *string  `thrift:"item,2,optional" frugal:"2,optional,string" json:"item,omitempty"`
+	Angle *float64 `thrift:"angle,3,optional" frugal:"3,optional,double" json:"angle,omitempty"`
+	AimAt *int64   `thrift:"aimAt,4,optional" frugal:"4,optional,i64" json:"aimAt,omitempty"`
 }
 
 func NewGoldMinerActionPayload() *GoldMinerActionPayload {
@@ -1042,15 +1062,47 @@ func (p *GoldMinerActionPayload) GetItem() (v string) {
 	}
 	return *p.Item
 }
+
+var GoldMinerActionPayload_Angle_DEFAULT float64
+
+func (p *GoldMinerActionPayload) GetAngle() (v float64) {
+	if !p.IsSetAngle() {
+		return GoldMinerActionPayload_Angle_DEFAULT
+	}
+	return *p.Angle
+}
+
+var GoldMinerActionPayload_AimAt_DEFAULT int64
+
+func (p *GoldMinerActionPayload) GetAimAt() (v int64) {
+	if !p.IsSetAimAt() {
+		return GoldMinerActionPayload_AimAt_DEFAULT
+	}
+	return *p.AimAt
+}
 func (p *GoldMinerActionPayload) SetRound(val int32) {
 	p.Round = val
 }
 func (p *GoldMinerActionPayload) SetItem(val *string) {
 	p.Item = val
 }
+func (p *GoldMinerActionPayload) SetAngle(val *float64) {
+	p.Angle = val
+}
+func (p *GoldMinerActionPayload) SetAimAt(val *int64) {
+	p.AimAt = val
+}
 
 func (p *GoldMinerActionPayload) IsSetItem() bool {
 	return p.Item != nil
+}
+
+func (p *GoldMinerActionPayload) IsSetAngle() bool {
+	return p.Angle != nil
+}
+
+func (p *GoldMinerActionPayload) IsSetAimAt() bool {
+	return p.AimAt != nil
 }
 
 func (p *GoldMinerActionPayload) String() string {
@@ -1063,6 +1115,8 @@ func (p *GoldMinerActionPayload) String() string {
 var fieldIDToName_GoldMinerActionPayload = map[int16]string{
 	1: "round",
 	2: "item",
+	3: "angle",
+	4: "aimAt",
 }
 
 type GoldMinerReplaySnapshot struct {

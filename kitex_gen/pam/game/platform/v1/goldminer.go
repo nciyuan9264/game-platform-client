@@ -7,10 +7,11 @@ import (
 )
 
 type GoldMinerRules struct {
-	RoundSeconds       int32   `thrift:"roundSeconds,1,required" frugal:"1,required,i32" json:"roundSeconds"`
-	ShopSeconds        int32   `thrift:"shopSeconds,2,required" frugal:"2,required,i32" json:"shopSeconds"`
-	Targets            []int32 `thrift:"targets,3,required" frugal:"3,required,list<i32>" json:"targets"`
-	CooperativeTargets []int32 `thrift:"cooperativeTargets,4,required" frugal:"4,required,list<i32>" json:"cooperativeTargets"`
+	RoundSeconds            int32   `thrift:"roundSeconds,1,required" frugal:"1,required,i32" json:"roundSeconds"`
+	ShopSeconds             int32   `thrift:"shopSeconds,2,required" frugal:"2,required,i32" json:"shopSeconds"`
+	Targets                 []int32 `thrift:"targets,3,required" frugal:"3,required,list<i32>" json:"targets"`
+	CooperativeTargets      []int32 `thrift:"cooperativeTargets,4,required" frugal:"4,required,list<i32>" json:"cooperativeTargets"`
+	CooperativeSharedWallet *bool   `thrift:"cooperativeSharedWallet,5,optional" frugal:"5,optional,bool" json:"cooperativeSharedWallet,omitempty"`
 }
 
 func NewGoldMinerRules() *GoldMinerRules {
@@ -35,6 +36,15 @@ func (p *GoldMinerRules) GetTargets() (v []int32) {
 func (p *GoldMinerRules) GetCooperativeTargets() (v []int32) {
 	return p.CooperativeTargets
 }
+
+var GoldMinerRules_CooperativeSharedWallet_DEFAULT bool
+
+func (p *GoldMinerRules) GetCooperativeSharedWallet() (v bool) {
+	if !p.IsSetCooperativeSharedWallet() {
+		return GoldMinerRules_CooperativeSharedWallet_DEFAULT
+	}
+	return *p.CooperativeSharedWallet
+}
 func (p *GoldMinerRules) SetRoundSeconds(val int32) {
 	p.RoundSeconds = val
 }
@@ -46,6 +56,13 @@ func (p *GoldMinerRules) SetTargets(val []int32) {
 }
 func (p *GoldMinerRules) SetCooperativeTargets(val []int32) {
 	p.CooperativeTargets = val
+}
+func (p *GoldMinerRules) SetCooperativeSharedWallet(val *bool) {
+	p.CooperativeSharedWallet = val
+}
+
+func (p *GoldMinerRules) IsSetCooperativeSharedWallet() bool {
+	return p.CooperativeSharedWallet != nil
 }
 
 func (p *GoldMinerRules) String() string {
@@ -60,6 +77,7 @@ var fieldIDToName_GoldMinerRules = map[int16]string{
 	2: "shopSeconds",
 	3: "targets",
 	4: "cooperativeTargets",
+	5: "cooperativeSharedWallet",
 }
 
 type GoldMinerSetup struct {

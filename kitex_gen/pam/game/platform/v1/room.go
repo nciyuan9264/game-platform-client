@@ -1000,6 +1000,44 @@ var fieldIDToName_CarcassonneRoomMetrics = map[int16]string{
 	2: "progressTotal",
 }
 
+type GoldMinerRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewGoldMinerRoomMetrics() *GoldMinerRoomMetrics {
+	return &GoldMinerRoomMetrics{}
+}
+
+func (p *GoldMinerRoomMetrics) InitDefault() {
+}
+
+func (p *GoldMinerRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *GoldMinerRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *GoldMinerRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *GoldMinerRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *GoldMinerRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("GoldMinerRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_GoldMinerRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type RoomInfo struct {
 	RoomID             string        `thrift:"roomID,1,required" frugal:"1,required,string" json:"roomID"`
 	GameType           GameType      `thrift:"gameType,2,required" frugal:"2,required,string" json:"gameType"`
@@ -1785,6 +1823,7 @@ type RoomMetrics struct {
 	Tickettoride *TicketToRideRoomMetrics `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomMetrics" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersRoomMetrics `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomMetrics" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeRoomMetrics      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomMetrics" json:"yahtzee,omitempty"`
+	Goldminer    *GoldMinerRoomMetrics    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerRoomMetrics" json:"goldminer,omitempty"`
 	Carcassonne  *CarcassonneRoomMetrics  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneRoomMetrics" json:"carcassonne,omitempty"`
 }
 
@@ -1975,6 +2014,15 @@ func (p *RoomMetrics) GetYahtzee() (v *YahtzeeRoomMetrics) {
 	return p.Yahtzee
 }
 
+var RoomMetrics_Goldminer_DEFAULT *GoldMinerRoomMetrics
+
+func (p *RoomMetrics) GetGoldminer() (v *GoldMinerRoomMetrics) {
+	if !p.IsSetGoldminer() {
+		return RoomMetrics_Goldminer_DEFAULT
+	}
+	return p.Goldminer
+}
+
 var RoomMetrics_Carcassonne_DEFAULT *CarcassonneRoomMetrics
 
 func (p *RoomMetrics) GetCarcassonne() (v *CarcassonneRoomMetrics) {
@@ -2043,6 +2091,9 @@ func (p *RoomMetrics) SetSevenwonders(val *SevenWondersRoomMetrics) {
 func (p *RoomMetrics) SetYahtzee(val *YahtzeeRoomMetrics) {
 	p.Yahtzee = val
 }
+func (p *RoomMetrics) SetGoldminer(val *GoldMinerRoomMetrics) {
+	p.Goldminer = val
+}
 func (p *RoomMetrics) SetCarcassonne(val *CarcassonneRoomMetrics) {
 	p.Carcassonne = val
 }
@@ -2107,6 +2158,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetGoldminer() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -2195,6 +2249,10 @@ func (p *RoomMetrics) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *RoomMetrics) IsSetGoldminer() bool {
+	return p.Goldminer != nil
+}
+
 func (p *RoomMetrics) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -2227,5 +2285,6 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	19: "tickettoride",
 	20: "sevenwonders",
 	30: "yahtzee",
+	32: "goldminer",
 	31: "carcassonne",
 }

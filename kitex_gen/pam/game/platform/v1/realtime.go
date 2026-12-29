@@ -896,6 +896,7 @@ type ClientCommandPayload struct {
 	Tickettoride *TicketToRideCommandPayload `thrift:"tickettoride,20,optional" frugal:"20,optional,TicketToRideCommandPayload" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersCommandPayload `thrift:"sevenwonders,21,optional" frugal:"21,optional,SevenWondersCommandPayload" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeCommandPayload      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeCommandPayload" json:"yahtzee,omitempty"`
+	Goldminer    *GoldMinerCommandPayload    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerCommandPayload" json:"goldminer,omitempty"`
 	Carcassonne  *CarcassonneCommandPayload  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneCommandPayload" json:"carcassonne,omitempty"`
 }
 
@@ -1095,6 +1096,15 @@ func (p *ClientCommandPayload) GetYahtzee() (v *YahtzeeCommandPayload) {
 	return p.Yahtzee
 }
 
+var ClientCommandPayload_Goldminer_DEFAULT *GoldMinerCommandPayload
+
+func (p *ClientCommandPayload) GetGoldminer() (v *GoldMinerCommandPayload) {
+	if !p.IsSetGoldminer() {
+		return ClientCommandPayload_Goldminer_DEFAULT
+	}
+	return p.Goldminer
+}
+
 var ClientCommandPayload_Carcassonne_DEFAULT *CarcassonneCommandPayload
 
 func (p *ClientCommandPayload) GetCarcassonne() (v *CarcassonneCommandPayload) {
@@ -1166,6 +1176,9 @@ func (p *ClientCommandPayload) SetSevenwonders(val *SevenWondersCommandPayload) 
 func (p *ClientCommandPayload) SetYahtzee(val *YahtzeeCommandPayload) {
 	p.Yahtzee = val
 }
+func (p *ClientCommandPayload) SetGoldminer(val *GoldMinerCommandPayload) {
+	p.Goldminer = val
+}
 func (p *ClientCommandPayload) SetCarcassonne(val *CarcassonneCommandPayload) {
 	p.Carcassonne = val
 }
@@ -1233,6 +1246,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetGoldminer() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -1325,6 +1341,10 @@ func (p *ClientCommandPayload) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *ClientCommandPayload) IsSetGoldminer() bool {
+	return p.Goldminer != nil
+}
+
 func (p *ClientCommandPayload) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -1358,11 +1378,13 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	20: "tickettoride",
 	21: "sevenwonders",
 	30: "yahtzee",
+	32: "goldminer",
 	31: "carcassonne",
 }
 
 type MatchSetupView struct {
-	Warchest *WarChestMatchSetup `thrift:"warchest,1,optional" frugal:"1,optional,WarChestMatchSetup" json:"warchest,omitempty"`
+	Warchest  *WarChestMatchSetup `thrift:"warchest,1,optional" frugal:"1,optional,WarChestMatchSetup" json:"warchest,omitempty"`
+	Goldminer *GoldMinerSetup     `thrift:"goldminer,2,optional" frugal:"2,optional,GoldMinerSetup" json:"goldminer,omitempty"`
 }
 
 func NewMatchSetupView() *MatchSetupView {
@@ -1380,8 +1402,20 @@ func (p *MatchSetupView) GetWarchest() (v *WarChestMatchSetup) {
 	}
 	return p.Warchest
 }
+
+var MatchSetupView_Goldminer_DEFAULT *GoldMinerSetup
+
+func (p *MatchSetupView) GetGoldminer() (v *GoldMinerSetup) {
+	if !p.IsSetGoldminer() {
+		return MatchSetupView_Goldminer_DEFAULT
+	}
+	return p.Goldminer
+}
 func (p *MatchSetupView) SetWarchest(val *WarChestMatchSetup) {
 	p.Warchest = val
+}
+func (p *MatchSetupView) SetGoldminer(val *GoldMinerSetup) {
+	p.Goldminer = val
 }
 
 func (p *MatchSetupView) CountSetFieldsMatchSetupView() int {
@@ -1389,11 +1423,18 @@ func (p *MatchSetupView) CountSetFieldsMatchSetupView() int {
 	if p.IsSetWarchest() {
 		count++
 	}
+	if p.IsSetGoldminer() {
+		count++
+	}
 	return count
 }
 
 func (p *MatchSetupView) IsSetWarchest() bool {
 	return p.Warchest != nil
+}
+
+func (p *MatchSetupView) IsSetGoldminer() bool {
+	return p.Goldminer != nil
 }
 
 func (p *MatchSetupView) String() string {
@@ -1405,6 +1446,7 @@ func (p *MatchSetupView) String() string {
 
 var fieldIDToName_MatchSetupView = map[int16]string{
 	1: "warchest",
+	2: "goldminer",
 }
 
 type RoomView struct {
@@ -1428,6 +1470,7 @@ type RoomView struct {
 	Tickettoride *TicketToRideRoomView `thrift:"tickettoride,19,optional" frugal:"19,optional,TicketToRideRoomView" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersRoomView `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomView" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeRoomView      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomView" json:"yahtzee,omitempty"`
+	Goldminer    *GoldMinerRoomView    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerRoomView" json:"goldminer,omitempty"`
 	Carcassonne  *CarcassonneRoomView  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneRoomView" json:"carcassonne,omitempty"`
 }
 
@@ -1618,6 +1661,15 @@ func (p *RoomView) GetYahtzee() (v *YahtzeeRoomView) {
 	return p.Yahtzee
 }
 
+var RoomView_Goldminer_DEFAULT *GoldMinerRoomView
+
+func (p *RoomView) GetGoldminer() (v *GoldMinerRoomView) {
+	if !p.IsSetGoldminer() {
+		return RoomView_Goldminer_DEFAULT
+	}
+	return p.Goldminer
+}
+
 var RoomView_Carcassonne_DEFAULT *CarcassonneRoomView
 
 func (p *RoomView) GetCarcassonne() (v *CarcassonneRoomView) {
@@ -1686,6 +1738,9 @@ func (p *RoomView) SetSevenwonders(val *SevenWondersRoomView) {
 func (p *RoomView) SetYahtzee(val *YahtzeeRoomView) {
 	p.Yahtzee = val
 }
+func (p *RoomView) SetGoldminer(val *GoldMinerRoomView) {
+	p.Goldminer = val
+}
 func (p *RoomView) SetCarcassonne(val *CarcassonneRoomView) {
 	p.Carcassonne = val
 }
@@ -1750,6 +1805,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetGoldminer() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -1838,6 +1896,10 @@ func (p *RoomView) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *RoomView) IsSetGoldminer() bool {
+	return p.Goldminer != nil
+}
+
 func (p *RoomView) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -1870,6 +1932,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	19: "tickettoride",
 	20: "sevenwonders",
 	30: "yahtzee",
+	32: "goldminer",
 	31: "carcassonne",
 }
 

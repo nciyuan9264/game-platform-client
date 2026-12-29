@@ -700,6 +700,7 @@ type AzulRoomData struct {
 	TransitionDeadline *string                      `thrift:"transitionDeadline,16,optional" frugal:"16,optional,string" json:"transitionDeadline,omitempty"`
 	Players            map[string]*RoomPlayer       `thrift:"players,17,required" frugal:"17,required,map<string:RoomPlayer>" json:"players"`
 	PlayerOrder        []string                     `thrift:"playerOrder,18,required" frugal:"18,required,list<string>" json:"playerOrder"`
+	RoundPreview       map[string]*AzulRoundResult_ `thrift:"roundPreview,19,optional" frugal:"19,optional,map<string:AzulRoundResult_>" json:"roundPreview,omitempty"`
 }
 
 func NewAzulRoomData() *AzulRoomData {
@@ -800,6 +801,15 @@ func (p *AzulRoomData) GetPlayers() (v map[string]*RoomPlayer) {
 func (p *AzulRoomData) GetPlayerOrder() (v []string) {
 	return p.PlayerOrder
 }
+
+var AzulRoomData_RoundPreview_DEFAULT map[string]*AzulRoundResult_
+
+func (p *AzulRoomData) GetRoundPreview() (v map[string]*AzulRoundResult_) {
+	if !p.IsSetRoundPreview() {
+		return AzulRoomData_RoundPreview_DEFAULT
+	}
+	return p.RoundPreview
+}
 func (p *AzulRoomData) SetGameStatus(val string) {
 	p.GameStatus = val
 }
@@ -854,6 +864,9 @@ func (p *AzulRoomData) SetPlayers(val map[string]*RoomPlayer) {
 func (p *AzulRoomData) SetPlayerOrder(val []string) {
 	p.PlayerOrder = val
 }
+func (p *AzulRoomData) SetRoundPreview(val map[string]*AzulRoundResult_) {
+	p.RoundPreview = val
+}
 
 func (p *AzulRoomData) IsSetLastAction() bool {
 	return p.LastAction != nil
@@ -869,6 +882,10 @@ func (p *AzulRoomData) IsSetTurnTimeoutMs() bool {
 
 func (p *AzulRoomData) IsSetTransitionDeadline() bool {
 	return p.TransitionDeadline != nil
+}
+
+func (p *AzulRoomData) IsSetRoundPreview() bool {
+	return p.RoundPreview != nil
 }
 
 func (p *AzulRoomData) String() string {
@@ -897,6 +914,7 @@ var fieldIDToName_AzulRoomData = map[int16]string{
 	16: "transitionDeadline",
 	17: "players",
 	18: "playerOrder",
+	19: "roundPreview",
 }
 
 type AzulRoomView struct {

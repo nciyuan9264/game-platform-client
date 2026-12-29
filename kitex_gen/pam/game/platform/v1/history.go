@@ -2549,6 +2549,7 @@ type ReplaySnapshot struct {
 	Tickettoride *TicketToRideReplaySnapshot `thrift:"tickettoride,17,optional" frugal:"17,optional,TicketToRideReplaySnapshot" json:"tickettoride,omitempty"`
 	Sevenwonders *SevenWondersReplaySnapshot `thrift:"sevenwonders,18,optional" frugal:"18,optional,SevenWondersReplaySnapshot" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeReplaySnapshot      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeReplaySnapshot" json:"yahtzee,omitempty"`
+	Goldminer    *GoldMinerReplaySnapshot    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerReplaySnapshot" json:"goldminer,omitempty"`
 	Carcassonne  *CarcassonneReplaySnapshot  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneReplaySnapshot" json:"carcassonne,omitempty"`
 }
 
@@ -2721,6 +2722,15 @@ func (p *ReplaySnapshot) GetYahtzee() (v *YahtzeeReplaySnapshot) {
 	return p.Yahtzee
 }
 
+var ReplaySnapshot_Goldminer_DEFAULT *GoldMinerReplaySnapshot
+
+func (p *ReplaySnapshot) GetGoldminer() (v *GoldMinerReplaySnapshot) {
+	if !p.IsSetGoldminer() {
+		return ReplaySnapshot_Goldminer_DEFAULT
+	}
+	return p.Goldminer
+}
+
 var ReplaySnapshot_Carcassonne_DEFAULT *CarcassonneReplaySnapshot
 
 func (p *ReplaySnapshot) GetCarcassonne() (v *CarcassonneReplaySnapshot) {
@@ -2783,6 +2793,9 @@ func (p *ReplaySnapshot) SetSevenwonders(val *SevenWondersReplaySnapshot) {
 func (p *ReplaySnapshot) SetYahtzee(val *YahtzeeReplaySnapshot) {
 	p.Yahtzee = val
 }
+func (p *ReplaySnapshot) SetGoldminer(val *GoldMinerReplaySnapshot) {
+	p.Goldminer = val
+}
 func (p *ReplaySnapshot) SetCarcassonne(val *CarcassonneReplaySnapshot) {
 	p.Carcassonne = val
 }
@@ -2841,6 +2854,9 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	if p.IsSetYahtzee() {
+		count++
+	}
+	if p.IsSetGoldminer() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -2921,6 +2937,10 @@ func (p *ReplaySnapshot) IsSetYahtzee() bool {
 	return p.Yahtzee != nil
 }
 
+func (p *ReplaySnapshot) IsSetGoldminer() bool {
+	return p.Goldminer != nil
+}
+
 func (p *ReplaySnapshot) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -2951,5 +2971,6 @@ var fieldIDToName_ReplaySnapshot = map[int16]string{
 	17: "tickettoride",
 	18: "sevenwonders",
 	30: "yahtzee",
+	32: "goldminer",
 	31: "carcassonne",
 }

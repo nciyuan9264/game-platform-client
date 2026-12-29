@@ -9724,6 +9724,20 @@ func (p *ReplaySnapshot) FastRead(buf []byte) (int, error) {
 					goto SkipFieldError
 				}
 			}
+		case 32:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField32(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		case 31:
 			if fieldTypeId == thrift.STRUCT {
 				l, err = p.FastReadField31(buf[offset:])
@@ -9972,6 +9986,18 @@ func (p *ReplaySnapshot) FastReadField30(buf []byte) (int, error) {
 	return offset, nil
 }
 
+func (p *ReplaySnapshot) FastReadField32(buf []byte) (int, error) {
+	offset := 0
+	_field := NewGoldMinerReplaySnapshot()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Goldminer = _field
+	return offset, nil
+}
+
 func (p *ReplaySnapshot) FastReadField31(buf []byte) (int, error) {
 	offset := 0
 	_field := NewCarcassonneReplaySnapshot()
@@ -10015,6 +10041,7 @@ func (p *ReplaySnapshot) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int 
 		offset += p.fastWriteField17(buf[offset:], w)
 		offset += p.fastWriteField18(buf[offset:], w)
 		offset += p.fastWriteField30(buf[offset:], w)
+		offset += p.fastWriteField32(buf[offset:], w)
 		offset += p.fastWriteField31(buf[offset:], w)
 	}
 	offset += thrift.Binary.WriteFieldStop(buf[offset:])
@@ -10050,6 +10077,7 @@ func (p *ReplaySnapshot) BLength() int {
 		l += p.field17Length()
 		l += p.field18Length()
 		l += p.field30Length()
+		l += p.field32Length()
 		l += p.field31Length()
 	}
 	l += thrift.Binary.FieldStopLength()
@@ -10216,6 +10244,15 @@ func (p *ReplaySnapshot) fastWriteField30(buf []byte, w thrift.NocopyWriter) int
 	if p.IsSetYahtzee() {
 		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 30)
 		offset += p.Yahtzee.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
+}
+
+func (p *ReplaySnapshot) fastWriteField32(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetGoldminer() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 32)
+		offset += p.Goldminer.FastWriteNocopy(buf[offset:], w)
 	}
 	return offset
 }
@@ -10387,6 +10424,15 @@ func (p *ReplaySnapshot) field30Length() int {
 	if p.IsSetYahtzee() {
 		l += thrift.Binary.FieldBeginLength()
 		l += p.Yahtzee.BLength()
+	}
+	return l
+}
+
+func (p *ReplaySnapshot) field32Length() int {
+	l := 0
+	if p.IsSetGoldminer() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Goldminer.BLength()
 	}
 	return l
 }

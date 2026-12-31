@@ -1000,6 +1000,44 @@ var fieldIDToName_CarcassonneRoomMetrics = map[int16]string{
 	2: "progressTotal",
 }
 
+type HunaoRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewHunaoRoomMetrics() *HunaoRoomMetrics {
+	return &HunaoRoomMetrics{}
+}
+
+func (p *HunaoRoomMetrics) InitDefault() {
+}
+
+func (p *HunaoRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *HunaoRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *HunaoRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *HunaoRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *HunaoRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("HunaoRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_HunaoRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type GoldMinerRoomMetrics struct {
 	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
 	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
@@ -1824,6 +1862,7 @@ type RoomMetrics struct {
 	Sevenwonders *SevenWondersRoomMetrics `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomMetrics" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeRoomMetrics      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomMetrics" json:"yahtzee,omitempty"`
 	Goldminer    *GoldMinerRoomMetrics    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerRoomMetrics" json:"goldminer,omitempty"`
+	Hunao        *HunaoRoomMetrics        `thrift:"hunao,33,optional" frugal:"33,optional,HunaoRoomMetrics" json:"hunao,omitempty"`
 	Carcassonne  *CarcassonneRoomMetrics  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneRoomMetrics" json:"carcassonne,omitempty"`
 }
 
@@ -2023,6 +2062,15 @@ func (p *RoomMetrics) GetGoldminer() (v *GoldMinerRoomMetrics) {
 	return p.Goldminer
 }
 
+var RoomMetrics_Hunao_DEFAULT *HunaoRoomMetrics
+
+func (p *RoomMetrics) GetHunao() (v *HunaoRoomMetrics) {
+	if !p.IsSetHunao() {
+		return RoomMetrics_Hunao_DEFAULT
+	}
+	return p.Hunao
+}
+
 var RoomMetrics_Carcassonne_DEFAULT *CarcassonneRoomMetrics
 
 func (p *RoomMetrics) GetCarcassonne() (v *CarcassonneRoomMetrics) {
@@ -2094,6 +2142,9 @@ func (p *RoomMetrics) SetYahtzee(val *YahtzeeRoomMetrics) {
 func (p *RoomMetrics) SetGoldminer(val *GoldMinerRoomMetrics) {
 	p.Goldminer = val
 }
+func (p *RoomMetrics) SetHunao(val *HunaoRoomMetrics) {
+	p.Hunao = val
+}
 func (p *RoomMetrics) SetCarcassonne(val *CarcassonneRoomMetrics) {
 	p.Carcassonne = val
 }
@@ -2161,6 +2212,9 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	if p.IsSetGoldminer() {
+		count++
+	}
+	if p.IsSetHunao() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -2253,6 +2307,10 @@ func (p *RoomMetrics) IsSetGoldminer() bool {
 	return p.Goldminer != nil
 }
 
+func (p *RoomMetrics) IsSetHunao() bool {
+	return p.Hunao != nil
+}
+
 func (p *RoomMetrics) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -2286,5 +2344,6 @@ var fieldIDToName_RoomMetrics = map[int16]string{
 	20: "sevenwonders",
 	30: "yahtzee",
 	32: "goldminer",
+	33: "hunao",
 	31: "carcassonne",
 }

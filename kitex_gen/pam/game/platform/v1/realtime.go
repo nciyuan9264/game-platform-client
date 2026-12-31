@@ -897,6 +897,7 @@ type ClientCommandPayload struct {
 	Sevenwonders *SevenWondersCommandPayload `thrift:"sevenwonders,21,optional" frugal:"21,optional,SevenWondersCommandPayload" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeCommandPayload      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeCommandPayload" json:"yahtzee,omitempty"`
 	Goldminer    *GoldMinerCommandPayload    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerCommandPayload" json:"goldminer,omitempty"`
+	Hunao        *HunaoCommandPayload        `thrift:"hunao,33,optional" frugal:"33,optional,HunaoCommandPayload" json:"hunao,omitempty"`
 	Carcassonne  *CarcassonneCommandPayload  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneCommandPayload" json:"carcassonne,omitempty"`
 }
 
@@ -1105,6 +1106,15 @@ func (p *ClientCommandPayload) GetGoldminer() (v *GoldMinerCommandPayload) {
 	return p.Goldminer
 }
 
+var ClientCommandPayload_Hunao_DEFAULT *HunaoCommandPayload
+
+func (p *ClientCommandPayload) GetHunao() (v *HunaoCommandPayload) {
+	if !p.IsSetHunao() {
+		return ClientCommandPayload_Hunao_DEFAULT
+	}
+	return p.Hunao
+}
+
 var ClientCommandPayload_Carcassonne_DEFAULT *CarcassonneCommandPayload
 
 func (p *ClientCommandPayload) GetCarcassonne() (v *CarcassonneCommandPayload) {
@@ -1179,6 +1189,9 @@ func (p *ClientCommandPayload) SetYahtzee(val *YahtzeeCommandPayload) {
 func (p *ClientCommandPayload) SetGoldminer(val *GoldMinerCommandPayload) {
 	p.Goldminer = val
 }
+func (p *ClientCommandPayload) SetHunao(val *HunaoCommandPayload) {
+	p.Hunao = val
+}
 func (p *ClientCommandPayload) SetCarcassonne(val *CarcassonneCommandPayload) {
 	p.Carcassonne = val
 }
@@ -1249,6 +1262,9 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	if p.IsSetGoldminer() {
+		count++
+	}
+	if p.IsSetHunao() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -1345,6 +1361,10 @@ func (p *ClientCommandPayload) IsSetGoldminer() bool {
 	return p.Goldminer != nil
 }
 
+func (p *ClientCommandPayload) IsSetHunao() bool {
+	return p.Hunao != nil
+}
+
 func (p *ClientCommandPayload) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -1379,12 +1399,14 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 	21: "sevenwonders",
 	30: "yahtzee",
 	32: "goldminer",
+	33: "hunao",
 	31: "carcassonne",
 }
 
 type MatchSetupView struct {
 	Warchest  *WarChestMatchSetup `thrift:"warchest,1,optional" frugal:"1,optional,WarChestMatchSetup" json:"warchest,omitempty"`
 	Goldminer *GoldMinerSetup     `thrift:"goldminer,2,optional" frugal:"2,optional,GoldMinerSetup" json:"goldminer,omitempty"`
+	Hunao     *HunaoSetup         `thrift:"hunao,3,optional" frugal:"3,optional,HunaoSetup" json:"hunao,omitempty"`
 }
 
 func NewMatchSetupView() *MatchSetupView {
@@ -1411,11 +1433,23 @@ func (p *MatchSetupView) GetGoldminer() (v *GoldMinerSetup) {
 	}
 	return p.Goldminer
 }
+
+var MatchSetupView_Hunao_DEFAULT *HunaoSetup
+
+func (p *MatchSetupView) GetHunao() (v *HunaoSetup) {
+	if !p.IsSetHunao() {
+		return MatchSetupView_Hunao_DEFAULT
+	}
+	return p.Hunao
+}
 func (p *MatchSetupView) SetWarchest(val *WarChestMatchSetup) {
 	p.Warchest = val
 }
 func (p *MatchSetupView) SetGoldminer(val *GoldMinerSetup) {
 	p.Goldminer = val
+}
+func (p *MatchSetupView) SetHunao(val *HunaoSetup) {
+	p.Hunao = val
 }
 
 func (p *MatchSetupView) CountSetFieldsMatchSetupView() int {
@@ -1424,6 +1458,9 @@ func (p *MatchSetupView) CountSetFieldsMatchSetupView() int {
 		count++
 	}
 	if p.IsSetGoldminer() {
+		count++
+	}
+	if p.IsSetHunao() {
 		count++
 	}
 	return count
@@ -1437,6 +1474,10 @@ func (p *MatchSetupView) IsSetGoldminer() bool {
 	return p.Goldminer != nil
 }
 
+func (p *MatchSetupView) IsSetHunao() bool {
+	return p.Hunao != nil
+}
+
 func (p *MatchSetupView) String() string {
 	if p == nil {
 		return "<nil>"
@@ -1447,6 +1488,7 @@ func (p *MatchSetupView) String() string {
 var fieldIDToName_MatchSetupView = map[int16]string{
 	1: "warchest",
 	2: "goldminer",
+	3: "hunao",
 }
 
 type RoomView struct {
@@ -1471,6 +1513,7 @@ type RoomView struct {
 	Sevenwonders *SevenWondersRoomView `thrift:"sevenwonders,20,optional" frugal:"20,optional,SevenWondersRoomView" json:"sevenwonders,omitempty"`
 	Yahtzee      *YahtzeeRoomView      `thrift:"yahtzee,30,optional" frugal:"30,optional,YahtzeeRoomView" json:"yahtzee,omitempty"`
 	Goldminer    *GoldMinerRoomView    `thrift:"goldminer,32,optional" frugal:"32,optional,GoldMinerRoomView" json:"goldminer,omitempty"`
+	Hunao        *HunaoRoomView        `thrift:"hunao,33,optional" frugal:"33,optional,HunaoRoomView" json:"hunao,omitempty"`
 	Carcassonne  *CarcassonneRoomView  `thrift:"carcassonne,31,optional" frugal:"31,optional,CarcassonneRoomView" json:"carcassonne,omitempty"`
 }
 
@@ -1670,6 +1713,15 @@ func (p *RoomView) GetGoldminer() (v *GoldMinerRoomView) {
 	return p.Goldminer
 }
 
+var RoomView_Hunao_DEFAULT *HunaoRoomView
+
+func (p *RoomView) GetHunao() (v *HunaoRoomView) {
+	if !p.IsSetHunao() {
+		return RoomView_Hunao_DEFAULT
+	}
+	return p.Hunao
+}
+
 var RoomView_Carcassonne_DEFAULT *CarcassonneRoomView
 
 func (p *RoomView) GetCarcassonne() (v *CarcassonneRoomView) {
@@ -1741,6 +1793,9 @@ func (p *RoomView) SetYahtzee(val *YahtzeeRoomView) {
 func (p *RoomView) SetGoldminer(val *GoldMinerRoomView) {
 	p.Goldminer = val
 }
+func (p *RoomView) SetHunao(val *HunaoRoomView) {
+	p.Hunao = val
+}
 func (p *RoomView) SetCarcassonne(val *CarcassonneRoomView) {
 	p.Carcassonne = val
 }
@@ -1808,6 +1863,9 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	if p.IsSetGoldminer() {
+		count++
+	}
+	if p.IsSetHunao() {
 		count++
 	}
 	if p.IsSetCarcassonne() {
@@ -1900,6 +1958,10 @@ func (p *RoomView) IsSetGoldminer() bool {
 	return p.Goldminer != nil
 }
 
+func (p *RoomView) IsSetHunao() bool {
+	return p.Hunao != nil
+}
+
 func (p *RoomView) IsSetCarcassonne() bool {
 	return p.Carcassonne != nil
 }
@@ -1933,6 +1995,7 @@ var fieldIDToName_RoomView = map[int16]string{
 	20: "sevenwonders",
 	30: "yahtzee",
 	32: "goldminer",
+	33: "hunao",
 	31: "carcassonne",
 }
 

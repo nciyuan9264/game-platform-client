@@ -2531,6 +2531,7 @@ var fieldIDToName_LeaderboardMetric = map[int16]string{
 }
 
 type ReplaySnapshot struct {
+	Cascadia     *CascadiaReplaySnapshot     `thrift:"cascadia,34,optional" frugal:"34,optional,CascadiaReplaySnapshot" json:"cascadia,omitempty"`
 	Acquire      *AcquireReplaySnapshot      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireReplaySnapshot" json:"acquire,omitempty"`
 	Splendor     *SplendorReplaySnapshot     `thrift:"splendor,2,optional" frugal:"2,optional,SplendorReplaySnapshot" json:"splendor,omitempty"`
 	Yinsh        *YinshReplaySnapshot        `thrift:"yinsh,3,optional" frugal:"3,optional,YinshReplaySnapshot" json:"yinsh,omitempty"`
@@ -2559,6 +2560,15 @@ func NewReplaySnapshot() *ReplaySnapshot {
 }
 
 func (p *ReplaySnapshot) InitDefault() {
+}
+
+var ReplaySnapshot_Cascadia_DEFAULT *CascadiaReplaySnapshot
+
+func (p *ReplaySnapshot) GetCascadia() (v *CascadiaReplaySnapshot) {
+	if !p.IsSetCascadia() {
+		return ReplaySnapshot_Cascadia_DEFAULT
+	}
+	return p.Cascadia
 }
 
 var ReplaySnapshot_Acquire_DEFAULT *AcquireReplaySnapshot
@@ -2749,6 +2759,9 @@ func (p *ReplaySnapshot) GetCarcassonne() (v *CarcassonneReplaySnapshot) {
 	}
 	return p.Carcassonne
 }
+func (p *ReplaySnapshot) SetCascadia(val *CascadiaReplaySnapshot) {
+	p.Cascadia = val
+}
 func (p *ReplaySnapshot) SetAcquire(val *AcquireReplaySnapshot) {
 	p.Acquire = val
 }
@@ -2815,6 +2828,9 @@ func (p *ReplaySnapshot) SetCarcassonne(val *CarcassonneReplaySnapshot) {
 
 func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 	count := 0
+	if p.IsSetCascadia() {
+		count++
+	}
 	if p.IsSetAcquire() {
 		count++
 	}
@@ -2879,6 +2895,10 @@ func (p *ReplaySnapshot) CountSetFieldsReplaySnapshot() int {
 		count++
 	}
 	return count
+}
+
+func (p *ReplaySnapshot) IsSetCascadia() bool {
+	return p.Cascadia != nil
 }
 
 func (p *ReplaySnapshot) IsSetAcquire() bool {
@@ -2973,6 +2993,7 @@ func (p *ReplaySnapshot) String() string {
 }
 
 var fieldIDToName_ReplaySnapshot = map[int16]string{
+	34: "cascadia",
 	1:  "acquire",
 	2:  "splendor",
 	3:  "yinsh",

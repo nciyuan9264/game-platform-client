@@ -9472,6 +9472,20 @@ func (p *ReplaySnapshot) FastRead(buf []byte) (int, error) {
 			break
 		}
 		switch fieldId {
+		case 34:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField34(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		case 1:
 			if fieldTypeId == thrift.STRUCT {
 				l, err = p.FastReadField1(buf[offset:])
@@ -9784,6 +9798,18 @@ SkipFieldError:
 	return offset, thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
 }
 
+func (p *ReplaySnapshot) FastReadField34(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCascadiaReplaySnapshot()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Cascadia = _field
+	return offset, nil
+}
+
 func (p *ReplaySnapshot) FastReadField1(buf []byte) (int, error) {
 	offset := 0
 	_field := NewAcquireReplaySnapshot()
@@ -10049,6 +10075,7 @@ func (p *ReplaySnapshot) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int 
 		}
 	}
 	if p != nil {
+		offset += p.fastWriteField34(buf[offset:], w)
 		offset += p.fastWriteField1(buf[offset:], w)
 		offset += p.fastWriteField2(buf[offset:], w)
 		offset += p.fastWriteField3(buf[offset:], w)
@@ -10086,6 +10113,7 @@ func (p *ReplaySnapshot) BLength() int {
 		}
 	}
 	if p != nil {
+		l += p.field34Length()
 		l += p.field1Length()
 		l += p.field2Length()
 		l += p.field3Length()
@@ -10112,6 +10140,15 @@ func (p *ReplaySnapshot) BLength() int {
 	return l
 CountSetFieldsError:
 	panic(fmt.Errorf("%T write union: exactly one field must be set (%d set).", p, c))
+}
+
+func (p *ReplaySnapshot) fastWriteField34(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCascadia() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 34)
+		offset += p.Cascadia.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
 }
 
 func (p *ReplaySnapshot) fastWriteField1(buf []byte, w thrift.NocopyWriter) int {
@@ -10301,6 +10338,15 @@ func (p *ReplaySnapshot) fastWriteField31(buf []byte, w thrift.NocopyWriter) int
 		offset += p.Carcassonne.FastWriteNocopy(buf[offset:], w)
 	}
 	return offset
+}
+
+func (p *ReplaySnapshot) field34Length() int {
+	l := 0
+	if p.IsSetCascadia() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Cascadia.BLength()
+	}
+	return l
 }
 
 func (p *ReplaySnapshot) field1Length() int {

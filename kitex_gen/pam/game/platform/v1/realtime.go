@@ -875,6 +875,7 @@ var fieldIDToName_CommonCommandPayload = map[int16]string{
 }
 
 type ClientCommandPayload struct {
+	Cascadia     *CascadiaCommandPayload     `thrift:"cascadia,34,optional" frugal:"34,optional,CascadiaCommandPayload" json:"cascadia,omitempty"`
 	Common       *CommonCommandPayload       `thrift:"common,1,optional" frugal:"1,optional,CommonCommandPayload" json:"common,omitempty"`
 	Acquire      *AcquireCommandPayload      `thrift:"acquire,2,optional" frugal:"2,optional,AcquireCommandPayload" json:"acquire,omitempty"`
 	Davinci      *DavinciCommandPayload      `thrift:"davinci,3,optional" frugal:"3,optional,DavinciCommandPayload" json:"davinci,omitempty"`
@@ -906,6 +907,15 @@ func NewClientCommandPayload() *ClientCommandPayload {
 }
 
 func (p *ClientCommandPayload) InitDefault() {
+}
+
+var ClientCommandPayload_Cascadia_DEFAULT *CascadiaCommandPayload
+
+func (p *ClientCommandPayload) GetCascadia() (v *CascadiaCommandPayload) {
+	if !p.IsSetCascadia() {
+		return ClientCommandPayload_Cascadia_DEFAULT
+	}
+	return p.Cascadia
 }
 
 var ClientCommandPayload_Common_DEFAULT *CommonCommandPayload
@@ -1123,6 +1133,9 @@ func (p *ClientCommandPayload) GetCarcassonne() (v *CarcassonneCommandPayload) {
 	}
 	return p.Carcassonne
 }
+func (p *ClientCommandPayload) SetCascadia(val *CascadiaCommandPayload) {
+	p.Cascadia = val
+}
 func (p *ClientCommandPayload) SetCommon(val *CommonCommandPayload) {
 	p.Common = val
 }
@@ -1198,6 +1211,9 @@ func (p *ClientCommandPayload) SetCarcassonne(val *CarcassonneCommandPayload) {
 
 func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 	count := 0
+	if p.IsSetCascadia() {
+		count++
+	}
 	if p.IsSetCommon() {
 		count++
 	}
@@ -1271,6 +1287,10 @@ func (p *ClientCommandPayload) CountSetFieldsClientCommandPayload() int {
 		count++
 	}
 	return count
+}
+
+func (p *ClientCommandPayload) IsSetCascadia() bool {
+	return p.Cascadia != nil
 }
 
 func (p *ClientCommandPayload) IsSetCommon() bool {
@@ -1377,6 +1397,7 @@ func (p *ClientCommandPayload) String() string {
 }
 
 var fieldIDToName_ClientCommandPayload = map[int16]string{
+	34: "cascadia",
 	1:  "common",
 	2:  "acquire",
 	3:  "davinci",
@@ -1404,6 +1425,7 @@ var fieldIDToName_ClientCommandPayload = map[int16]string{
 }
 
 type MatchSetupView struct {
+	Cascadia  *CascadiaSetup      `thrift:"cascadia,4,optional" frugal:"4,optional,CascadiaSetup" json:"cascadia,omitempty"`
 	Warchest  *WarChestMatchSetup `thrift:"warchest,1,optional" frugal:"1,optional,WarChestMatchSetup" json:"warchest,omitempty"`
 	Goldminer *GoldMinerSetup     `thrift:"goldminer,2,optional" frugal:"2,optional,GoldMinerSetup" json:"goldminer,omitempty"`
 	Hunao     *HunaoSetup         `thrift:"hunao,3,optional" frugal:"3,optional,HunaoSetup" json:"hunao,omitempty"`
@@ -1414,6 +1436,15 @@ func NewMatchSetupView() *MatchSetupView {
 }
 
 func (p *MatchSetupView) InitDefault() {
+}
+
+var MatchSetupView_Cascadia_DEFAULT *CascadiaSetup
+
+func (p *MatchSetupView) GetCascadia() (v *CascadiaSetup) {
+	if !p.IsSetCascadia() {
+		return MatchSetupView_Cascadia_DEFAULT
+	}
+	return p.Cascadia
 }
 
 var MatchSetupView_Warchest_DEFAULT *WarChestMatchSetup
@@ -1442,6 +1473,9 @@ func (p *MatchSetupView) GetHunao() (v *HunaoSetup) {
 	}
 	return p.Hunao
 }
+func (p *MatchSetupView) SetCascadia(val *CascadiaSetup) {
+	p.Cascadia = val
+}
 func (p *MatchSetupView) SetWarchest(val *WarChestMatchSetup) {
 	p.Warchest = val
 }
@@ -1454,6 +1488,9 @@ func (p *MatchSetupView) SetHunao(val *HunaoSetup) {
 
 func (p *MatchSetupView) CountSetFieldsMatchSetupView() int {
 	count := 0
+	if p.IsSetCascadia() {
+		count++
+	}
 	if p.IsSetWarchest() {
 		count++
 	}
@@ -1464,6 +1501,10 @@ func (p *MatchSetupView) CountSetFieldsMatchSetupView() int {
 		count++
 	}
 	return count
+}
+
+func (p *MatchSetupView) IsSetCascadia() bool {
+	return p.Cascadia != nil
 }
 
 func (p *MatchSetupView) IsSetWarchest() bool {
@@ -1486,12 +1527,14 @@ func (p *MatchSetupView) String() string {
 }
 
 var fieldIDToName_MatchSetupView = map[int16]string{
+	4: "cascadia",
 	1: "warchest",
 	2: "goldminer",
 	3: "hunao",
 }
 
 type RoomView struct {
+	Cascadia     *CascadiaRoomView     `thrift:"cascadia,34,optional" frugal:"34,optional,CascadiaRoomView" json:"cascadia,omitempty"`
 	Acquire      *AcquireRoomView      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomView" json:"acquire,omitempty"`
 	Davinci      *DavinciRoomView      `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomView" json:"davinci,omitempty"`
 	Splendor     *SplendorRoomView     `thrift:"splendor,3,optional" frugal:"3,optional,SplendorRoomView" json:"splendor,omitempty"`
@@ -1522,6 +1565,15 @@ func NewRoomView() *RoomView {
 }
 
 func (p *RoomView) InitDefault() {
+}
+
+var RoomView_Cascadia_DEFAULT *CascadiaRoomView
+
+func (p *RoomView) GetCascadia() (v *CascadiaRoomView) {
+	if !p.IsSetCascadia() {
+		return RoomView_Cascadia_DEFAULT
+	}
+	return p.Cascadia
 }
 
 var RoomView_Acquire_DEFAULT *AcquireRoomView
@@ -1730,6 +1782,9 @@ func (p *RoomView) GetCarcassonne() (v *CarcassonneRoomView) {
 	}
 	return p.Carcassonne
 }
+func (p *RoomView) SetCascadia(val *CascadiaRoomView) {
+	p.Cascadia = val
+}
 func (p *RoomView) SetAcquire(val *AcquireRoomView) {
 	p.Acquire = val
 }
@@ -1802,6 +1857,9 @@ func (p *RoomView) SetCarcassonne(val *CarcassonneRoomView) {
 
 func (p *RoomView) CountSetFieldsRoomView() int {
 	count := 0
+	if p.IsSetCascadia() {
+		count++
+	}
 	if p.IsSetAcquire() {
 		count++
 	}
@@ -1872,6 +1930,10 @@ func (p *RoomView) CountSetFieldsRoomView() int {
 		count++
 	}
 	return count
+}
+
+func (p *RoomView) IsSetCascadia() bool {
+	return p.Cascadia != nil
 }
 
 func (p *RoomView) IsSetAcquire() bool {
@@ -1974,6 +2036,7 @@ func (p *RoomView) String() string {
 }
 
 var fieldIDToName_RoomView = map[int16]string{
+	34: "cascadia",
 	1:  "acquire",
 	2:  "davinci",
 	3:  "splendor",

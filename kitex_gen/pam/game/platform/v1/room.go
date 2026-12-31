@@ -1076,6 +1076,44 @@ var fieldIDToName_GoldMinerRoomMetrics = map[int16]string{
 	2: "progressTotal",
 }
 
+type CascadiaRoomMetrics struct {
+	ProgressCurrent int32 `thrift:"progressCurrent,1,required" frugal:"1,required,i32" json:"progressCurrent"`
+	ProgressTotal   int32 `thrift:"progressTotal,2,required" frugal:"2,required,i32" json:"progressTotal"`
+}
+
+func NewCascadiaRoomMetrics() *CascadiaRoomMetrics {
+	return &CascadiaRoomMetrics{}
+}
+
+func (p *CascadiaRoomMetrics) InitDefault() {
+}
+
+func (p *CascadiaRoomMetrics) GetProgressCurrent() (v int32) {
+	return p.ProgressCurrent
+}
+
+func (p *CascadiaRoomMetrics) GetProgressTotal() (v int32) {
+	return p.ProgressTotal
+}
+func (p *CascadiaRoomMetrics) SetProgressCurrent(val int32) {
+	p.ProgressCurrent = val
+}
+func (p *CascadiaRoomMetrics) SetProgressTotal(val int32) {
+	p.ProgressTotal = val
+}
+
+func (p *CascadiaRoomMetrics) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	return fmt.Sprintf("CascadiaRoomMetrics(%+v)", *p)
+}
+
+var fieldIDToName_CascadiaRoomMetrics = map[int16]string{
+	1: "progressCurrent",
+	2: "progressTotal",
+}
+
 type RoomInfo struct {
 	RoomID             string        `thrift:"roomID,1,required" frugal:"1,required,string" json:"roomID"`
 	GameType           GameType      `thrift:"gameType,2,required" frugal:"2,required,string" json:"gameType"`
@@ -1841,6 +1879,7 @@ var fieldIDToName_YahtzeeRoomMetrics = map[int16]string{
 }
 
 type RoomMetrics struct {
+	Cascadia     *CascadiaRoomMetrics     `thrift:"cascadia,34,optional" frugal:"34,optional,CascadiaRoomMetrics" json:"cascadia,omitempty"`
 	Acquire      *AcquireRoomMetrics      `thrift:"acquire,1,optional" frugal:"1,optional,AcquireRoomMetrics" json:"acquire,omitempty"`
 	Davinci      *DavinciRoomMetrics      `thrift:"davinci,2,optional" frugal:"2,optional,DavinciRoomMetrics" json:"davinci,omitempty"`
 	Splendor     *SplendorRoomMetrics     `thrift:"splendor,3,optional" frugal:"3,optional,SplendorRoomMetrics" json:"splendor,omitempty"`
@@ -1871,6 +1910,15 @@ func NewRoomMetrics() *RoomMetrics {
 }
 
 func (p *RoomMetrics) InitDefault() {
+}
+
+var RoomMetrics_Cascadia_DEFAULT *CascadiaRoomMetrics
+
+func (p *RoomMetrics) GetCascadia() (v *CascadiaRoomMetrics) {
+	if !p.IsSetCascadia() {
+		return RoomMetrics_Cascadia_DEFAULT
+	}
+	return p.Cascadia
 }
 
 var RoomMetrics_Acquire_DEFAULT *AcquireRoomMetrics
@@ -2079,6 +2127,9 @@ func (p *RoomMetrics) GetCarcassonne() (v *CarcassonneRoomMetrics) {
 	}
 	return p.Carcassonne
 }
+func (p *RoomMetrics) SetCascadia(val *CascadiaRoomMetrics) {
+	p.Cascadia = val
+}
 func (p *RoomMetrics) SetAcquire(val *AcquireRoomMetrics) {
 	p.Acquire = val
 }
@@ -2151,6 +2202,9 @@ func (p *RoomMetrics) SetCarcassonne(val *CarcassonneRoomMetrics) {
 
 func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 	count := 0
+	if p.IsSetCascadia() {
+		count++
+	}
 	if p.IsSetAcquire() {
 		count++
 	}
@@ -2221,6 +2275,10 @@ func (p *RoomMetrics) CountSetFieldsRoomMetrics() int {
 		count++
 	}
 	return count
+}
+
+func (p *RoomMetrics) IsSetCascadia() bool {
+	return p.Cascadia != nil
 }
 
 func (p *RoomMetrics) IsSetAcquire() bool {
@@ -2323,6 +2381,7 @@ func (p *RoomMetrics) String() string {
 }
 
 var fieldIDToName_RoomMetrics = map[int16]string{
+	34: "cascadia",
 	1:  "acquire",
 	2:  "davinci",
 	3:  "splendor",

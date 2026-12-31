@@ -3431,6 +3431,20 @@ func (p *ClientCommandPayload) FastRead(buf []byte) (int, error) {
 			break
 		}
 		switch fieldId {
+		case 34:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField34(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		case 1:
 			if fieldTypeId == thrift.STRUCT {
 				l, err = p.FastReadField1(buf[offset:])
@@ -3785,6 +3799,18 @@ SkipFieldError:
 	return offset, thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
 }
 
+func (p *ClientCommandPayload) FastReadField34(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCascadiaCommandPayload()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Cascadia = _field
+	return offset, nil
+}
+
 func (p *ClientCommandPayload) FastReadField1(buf []byte) (int, error) {
 	offset := 0
 	_field := NewCommonCommandPayload()
@@ -4086,6 +4112,7 @@ func (p *ClientCommandPayload) FastWriteNocopy(buf []byte, w thrift.NocopyWriter
 		}
 	}
 	if p != nil {
+		offset += p.fastWriteField34(buf[offset:], w)
 		offset += p.fastWriteField1(buf[offset:], w)
 		offset += p.fastWriteField2(buf[offset:], w)
 		offset += p.fastWriteField3(buf[offset:], w)
@@ -4126,6 +4153,7 @@ func (p *ClientCommandPayload) BLength() int {
 		}
 	}
 	if p != nil {
+		l += p.field34Length()
 		l += p.field1Length()
 		l += p.field2Length()
 		l += p.field3Length()
@@ -4155,6 +4183,15 @@ func (p *ClientCommandPayload) BLength() int {
 	return l
 CountSetFieldsError:
 	panic(fmt.Errorf("%T write union: exactly one field must be set (%d set).", p, c))
+}
+
+func (p *ClientCommandPayload) fastWriteField34(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCascadia() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 34)
+		offset += p.Cascadia.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
 }
 
 func (p *ClientCommandPayload) fastWriteField1(buf []byte, w thrift.NocopyWriter) int {
@@ -4371,6 +4408,15 @@ func (p *ClientCommandPayload) fastWriteField31(buf []byte, w thrift.NocopyWrite
 		offset += p.Carcassonne.FastWriteNocopy(buf[offset:], w)
 	}
 	return offset
+}
+
+func (p *ClientCommandPayload) field34Length() int {
+	l := 0
+	if p.IsSetCascadia() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Cascadia.BLength()
+	}
+	return l
 }
 
 func (p *ClientCommandPayload) field1Length() int {
@@ -4606,6 +4652,20 @@ func (p *MatchSetupView) FastRead(buf []byte) (int, error) {
 			break
 		}
 		switch fieldId {
+		case 4:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField4(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		case 1:
 			if fieldTypeId == thrift.STRUCT {
 				l, err = p.FastReadField1(buf[offset:])
@@ -4666,6 +4726,18 @@ SkipFieldError:
 	return offset, thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
 }
 
+func (p *MatchSetupView) FastReadField4(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCascadiaSetup()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Cascadia = _field
+	return offset, nil
+}
+
 func (p *MatchSetupView) FastReadField1(buf []byte) (int, error) {
 	offset := 0
 	_field := NewWarChestMatchSetup()
@@ -4715,6 +4787,7 @@ func (p *MatchSetupView) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int 
 		}
 	}
 	if p != nil {
+		offset += p.fastWriteField4(buf[offset:], w)
 		offset += p.fastWriteField1(buf[offset:], w)
 		offset += p.fastWriteField2(buf[offset:], w)
 		offset += p.fastWriteField3(buf[offset:], w)
@@ -4734,6 +4807,7 @@ func (p *MatchSetupView) BLength() int {
 		}
 	}
 	if p != nil {
+		l += p.field4Length()
 		l += p.field1Length()
 		l += p.field2Length()
 		l += p.field3Length()
@@ -4742,6 +4816,15 @@ func (p *MatchSetupView) BLength() int {
 	return l
 CountSetFieldsError:
 	panic(fmt.Errorf("%T write union: exactly one field must be set (%d set).", p, c))
+}
+
+func (p *MatchSetupView) fastWriteField4(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCascadia() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 4)
+		offset += p.Cascadia.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
 }
 
 func (p *MatchSetupView) fastWriteField1(buf []byte, w thrift.NocopyWriter) int {
@@ -4769,6 +4852,15 @@ func (p *MatchSetupView) fastWriteField3(buf []byte, w thrift.NocopyWriter) int 
 		offset += p.Hunao.FastWriteNocopy(buf[offset:], w)
 	}
 	return offset
+}
+
+func (p *MatchSetupView) field4Length() int {
+	l := 0
+	if p.IsSetCascadia() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Cascadia.BLength()
+	}
+	return l
 }
 
 func (p *MatchSetupView) field1Length() int {
@@ -4815,6 +4907,20 @@ func (p *RoomView) FastRead(buf []byte) (int, error) {
 			break
 		}
 		switch fieldId {
+		case 34:
+			if fieldTypeId == thrift.STRUCT {
+				l, err = p.FastReadField34(buf[offset:])
+				offset += l
+				if err != nil {
+					goto ReadFieldError
+				}
+			} else {
+				l, err = thrift.Binary.Skip(buf[offset:], fieldTypeId)
+				offset += l
+				if err != nil {
+					goto SkipFieldError
+				}
+			}
 		case 1:
 			if fieldTypeId == thrift.STRUCT {
 				l, err = p.FastReadField1(buf[offset:])
@@ -5155,6 +5261,18 @@ SkipFieldError:
 	return offset, thrift.PrependError(fmt.Sprintf("%T field %d skip type %d error: ", p, fieldId, fieldTypeId), err)
 }
 
+func (p *RoomView) FastReadField34(buf []byte) (int, error) {
+	offset := 0
+	_field := NewCascadiaRoomView()
+	if l, err := _field.FastRead(buf[offset:]); err != nil {
+		return offset, err
+	} else {
+		offset += l
+	}
+	p.Cascadia = _field
+	return offset, nil
+}
+
 func (p *RoomView) FastReadField1(buf []byte) (int, error) {
 	offset := 0
 	_field := NewAcquireRoomView()
@@ -5444,6 +5562,7 @@ func (p *RoomView) FastWriteNocopy(buf []byte, w thrift.NocopyWriter) int {
 		}
 	}
 	if p != nil {
+		offset += p.fastWriteField34(buf[offset:], w)
 		offset += p.fastWriteField1(buf[offset:], w)
 		offset += p.fastWriteField2(buf[offset:], w)
 		offset += p.fastWriteField3(buf[offset:], w)
@@ -5483,6 +5602,7 @@ func (p *RoomView) BLength() int {
 		}
 	}
 	if p != nil {
+		l += p.field34Length()
 		l += p.field1Length()
 		l += p.field2Length()
 		l += p.field3Length()
@@ -5511,6 +5631,15 @@ func (p *RoomView) BLength() int {
 	return l
 CountSetFieldsError:
 	panic(fmt.Errorf("%T write union: exactly one field must be set (%d set).", p, c))
+}
+
+func (p *RoomView) fastWriteField34(buf []byte, w thrift.NocopyWriter) int {
+	offset := 0
+	if p.IsSetCascadia() {
+		offset += thrift.Binary.WriteFieldBegin(buf[offset:], thrift.STRUCT, 34)
+		offset += p.Cascadia.FastWriteNocopy(buf[offset:], w)
+	}
+	return offset
 }
 
 func (p *RoomView) fastWriteField1(buf []byte, w thrift.NocopyWriter) int {
@@ -5718,6 +5847,15 @@ func (p *RoomView) fastWriteField31(buf []byte, w thrift.NocopyWriter) int {
 		offset += p.Carcassonne.FastWriteNocopy(buf[offset:], w)
 	}
 	return offset
+}
+
+func (p *RoomView) field34Length() int {
+	l := 0
+	if p.IsSetCascadia() {
+		l += thrift.Binary.FieldBeginLength()
+		l += p.Cascadia.BLength()
+	}
+	return l
 }
 
 func (p *RoomView) field1Length() int {
